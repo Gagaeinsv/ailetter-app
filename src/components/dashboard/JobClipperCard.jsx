@@ -1,34 +1,45 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Bookmark, Check, ChevronDown, Copy, Zap } from 'lucide-react';
+import { Bookmark, Check, ChevronDown, Copy, ExternalLink, Zap } from 'lucide-react';
+
+const CHROME_EXT_URL =
+  'https://chromewebstore.google.com/detail/janlangopieonifeekmaondbdlnlockl';
 
 const BOOKMARKLET_CODE =
   "javascript:(function(){var s=window.getSelection?window.getSelection().toString().trim():'';var t=s||(document.body&&document.body.innerText?document.body.innerText.trim().slice(0,3200):'');if(!t){alert('Highlight the job description first, then click Save to AI-Letter.');return;}window.open('https://ailetter.pro/dashboard?jd='+encodeURIComponent(t.slice(0,3200))+'&src='+encodeURIComponent(location.hostname),'_blank');})();";
 
 const COPY = {
   en: {
-    toggle: '1-Click Job Clipper (LinkedIn / Djinni / Indeed)',
-    desc: 'Drag this button to your browser bookmarks bar. While viewing any job listing, highlight text (or just click) to open AI-Letter with the job pre-filled:',
+    toggle: '1-Click Job Clipper (Chrome Extension / Bookmarklet)',
+    extBtn: 'Add Chrome Extension (Free)',
+    extDesc: 'Install our official Chrome extension to pull job descriptions from LinkedIn, Indeed, StepStone & Djinni in 1 click:',
+    desc: 'Or for Safari / Firefox — drag this button to your bookmarks bar:',
     pill: '⚡ Clip Job → AI-Letter',
     copy: 'Copy Bookmarklet Code',
     copied: 'Copied! Paste as URL in a new bookmark',
   },
   uk: {
-    toggle: 'Кліпер вакансій в 1 клік (LinkedIn / Djinni / Work.ua)',
-    desc: 'Перетягніть цю кнопку на панель закладок браузера. Коли переглядаєте будь-яку вакансію, натисніть закладку — AI-Letter відкриється з уже вставленим описом:',
+    toggle: 'Кліпер вакансій в 1 клік (Chrome Розширення / Закладка)',
+    extBtn: 'Встановити Chrome Розширення (Безкоштовно)',
+    extDesc: 'Офіційне розширення для Chrome підхоплює вакансії з LinkedIn, Indeed, StepStone та Djinni в 1 клік:',
+    desc: 'Або для Safari / Firefox — перетягніть цю кнопку на панель закладок:',
     pill: '⚡ Clip Job → AI-Letter',
     copy: 'Копіювати код закладки',
     copied: 'Скопійовано! Вставте як URL нової закладки',
   },
   de: {
-    toggle: '1-Klick Job Clipper (LinkedIn / StepStone / Indeed)',
-    desc: 'Ziehen Sie diesen Button in Ihre Lesezeichenleiste. Ein Klick auf einer beliebigen Stellenanzeige übernimmt den Text direkt in AI-Letter:',
+    toggle: '1-Klick Job Clipper (Chrome-Erweiterung / Lesezeichen)',
+    extBtn: 'Chrome-Erweiterung installieren (Kostenlos)',
+    extDesc: 'Installieren Sie unsere offizielle Chrome-Erweiterung für StepStone, LinkedIn & Indeed:',
+    desc: 'Oder für Safari / Firefox — Button in die Lesezeichenleiste ziehen:',
     pill: '⚡ Clip Job → AI-Letter',
     copy: 'Bookmarklet-Code kopieren',
     copied: 'Kopiert! Als Lesezeichen-URL einfügen',
   },
   it: {
-    toggle: 'Job Clipper in 1 Clic (LinkedIn / Indeed / Upwork)',
-    desc: 'Trascina questo pulsante nella barra dei preferiti. Mentre guardi un annuncio di lavoro, cliccalo per aprirlo già compilato in AI-Letter:',
+    toggle: 'Job Clipper in 1 Clic (Estensione Chrome / Preferiti)',
+    extBtn: 'Aggiungi Estensione Chrome (Gratis)',
+    extDesc: 'Installa la nostra estensione Chrome ufficiale per importare offerte da LinkedIn e Indeed in 1 clic:',
+    desc: 'Oppure per Safari / Firefox — trascina questo pulsante nei preferiti:',
     pill: '⚡ Clip Job → AI-Letter',
     copy: 'Copia Codice Bookmarklet',
     copied: 'Copiato! Incolla come URL nei preferiti',
@@ -69,8 +80,21 @@ export default function JobClipperCard({ uiLang = 'en', showNotification }) {
       </button>
 
       {open && (
-        <div className="px-3 pb-3 pt-1 border-t border-white/5 space-y-2.5 text-[11px] text-slate-300">
-          <p className="leading-relaxed text-slate-400">{t.desc}</p>
+        <div className="px-3 pb-3 pt-2 border-t border-white/5 space-y-2.5 text-[11px] text-slate-300">
+          <div className="p-2.5 rounded-lg bg-indigo-500/10 border border-indigo-500/25 space-y-2">
+            <p className="leading-relaxed text-slate-300">{t.extDesc}</p>
+            <a
+              href={CHROME_EXT_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-[11px] shadow-md shadow-indigo-600/20 transition-colors"
+            >
+              <Zap size={12} />
+              {t.extBtn}
+              <ExternalLink size={11} />
+            </a>
+          </div>
+          <p className="leading-relaxed text-slate-400 pt-1">{t.desc}</p>
           <div className="flex flex-wrap items-center gap-2">
             <a
               ref={linkRef}

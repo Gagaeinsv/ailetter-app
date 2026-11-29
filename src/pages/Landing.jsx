@@ -4,8 +4,10 @@ import { Link } from 'react-router-dom';
 import {
   ShieldCheck, CreditCard, FileText, Zap, Sliders, Target,
   BarChart3, Mic, Briefcase, Send, ArrowRight, Check, X,
-  Code2, Palette, TrendingUp, Flame, ChevronDown, Menu
+  Code2, Palette, TrendingUp, Flame, ChevronDown, Menu, Puzzle
 } from 'lucide-react';
+
+const CHROME_EXT_URL = 'https://chromewebstore.google.com/detail/janlangopieonifeekmaondbdlnlockl';
 import { useLanguage } from '../context/LanguageContext';
 import { useAuth } from '../context/AuthContext';
 import LanguageSwitcher from '../components/ui/LanguageSwitcher';
@@ -595,6 +597,7 @@ const Landing = () => {
       features: 'Features',
       templates: 'Templates',
       pricing: 'Pricing',
+      chromeExt: 'Chrome Extension',
       atsCta: 'Free ATS Resume Check',
       noSignupLabel: 'No sign-up tools:',
       tryTool: 'Open tool',
@@ -606,6 +609,7 @@ const Landing = () => {
       features: 'Можливості',
       templates: 'Шаблони',
       pricing: 'Тарифи',
+      chromeExt: 'Chrome Розширення',
       atsCta: 'Перевірити CV на ATS',
       noSignupLabel: 'Без реєстрації:',
       tryTool: 'Відкрити',
@@ -617,6 +621,7 @@ const Landing = () => {
       features: 'Funktionen',
       templates: 'Vorlagen',
       pricing: 'Preise',
+      chromeExt: 'Chrome-Erweiterung',
       atsCta: 'Kostenloser ATS-Check',
       noSignupLabel: 'Ohne Anmeldung:',
       tryTool: 'Öffnen',
@@ -628,6 +633,7 @@ const Landing = () => {
       features: 'Funzioni',
       templates: 'Modelli',
       pricing: 'Prezzi',
+      chromeExt: 'Estensione Chrome',
       atsCta: 'Test ATS Gratuito',
       noSignupLabel: 'Senza registrazione:',
       tryTool: 'Apri',
@@ -667,6 +673,15 @@ const Landing = () => {
             <a href="#features" className="hover:text-slate-900 transition-colors">{nc.features}</a>
             <a href="#templates" className="hover:text-slate-900 transition-colors">{nc.templates}</a>
             <a href="#pricing" className="hover:text-slate-900 transition-colors">{nc.pricing}</a>
+            <a
+              href={CHROME_EXT_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 text-indigo-600 hover:text-indigo-700 font-bold transition-colors"
+            >
+              <Puzzle className="w-3.5 h-3.5" />
+              {nc.chromeExt}
+            </a>
           </nav>
 
           <div className="hidden md:flex items-center gap-3 shrink-0">
@@ -726,6 +741,16 @@ const Landing = () => {
             >
               {nc.atsCta}
             </Link>
+            <a
+              href={CHROME_EXT_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => setMobileMenuOpen(false)}
+              className="flex items-center justify-center gap-2 w-full py-3 bg-slate-100 border border-slate-200 text-slate-800 rounded-xl text-sm font-bold"
+            >
+              <Puzzle className="w-4 h-4 text-indigo-600" />
+              {nc.chromeExt}
+            </a>
             {user ? (
               <Link
                 id="open-app-mobile-btn"
@@ -799,6 +824,15 @@ const Landing = () => {
                 <Link to={`${langPrefix}/freelancer-self-introduction`} className="text-[11px] font-semibold text-slate-700 hover:text-slate-900 bg-slate-100 hover:bg-slate-200/80 px-2.5 py-1 rounded-lg transition-colors">
                   Upwork Pitch
                 </Link>
+                <a
+                  href={CHROME_EXT_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 text-[11px] font-bold text-indigo-700 hover:text-indigo-800 bg-indigo-50 hover:bg-indigo-100/80 border border-indigo-200 px-2.5 py-1 rounded-lg transition-colors"
+                >
+                  <Puzzle className="w-3 h-3" />
+                  {nc.chromeExt}
+                </a>
               </div>
 
               {user && (
@@ -1257,6 +1291,14 @@ const Landing = () => {
             <div className="flex flex-wrap justify-end gap-x-5 gap-y-2">
               <Link to="/terms" className="hover:text-slate-900 transition-colors">{t('terms')}</Link>
               <Link to="/privacy" className="hover:text-slate-900 transition-colors">{t('privacy')}</Link>
+              <a
+                href={CHROME_EXT_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-indigo-700 hover:text-indigo-900 transition-colors font-semibold"
+              >
+                {nc.chromeExt} ↗
+              </a>
               <Link to="/ats-resume-checker" className="text-amber-700 hover:text-amber-900 transition-colors font-semibold">{uiLang === 'uk' ? 'ATS Чекер' : 'ATS Resume Checker'}</Link>
               <Link to="/linkedin-message" className="text-indigo-600 hover:text-indigo-800 transition-colors">{t('linkedinGen')}</Link>
               <Link to="/subject-line" className="text-indigo-600 hover:text-indigo-800 transition-colors">Subject Line</Link>

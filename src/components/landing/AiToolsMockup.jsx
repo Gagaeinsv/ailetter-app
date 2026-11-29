@@ -36,16 +36,22 @@ const AiToolsMockup = ({ t, activeTab, onChangeTab }) => {
     setTab(TABS[idx].key);
   }, [tick, activeTab, onChangeTab]);
 
-  const labels = useMemo(() => ({
-    letter: t?.('dashboard') || 'Cover Letter',
-    cvmaker: t?.('cvMaker') || 'CV Maker',
-    ats: t?.('cvOptimizer') || 'CV Optimizer',
-    interview: t?.('interview') || 'Interview Prep',
-    tracker: t?.('jobtracker') || 'Job Tracker',
-    outreach: t?.('navLinkedIn') || 'Outreach & Email',
-    header: t?.('aiDemoHeader') || 'AI Job Search Suite — Example Output',
-    aiDemoHint: t?.('aiDemoHint') || 'Tap a tool to preview example output.',
-  }), [t]);
+  const labels = useMemo(() => {
+    const pick = (k, fallback) => {
+      const v = t?.(k);
+      return v && v !== k ? v : fallback;
+    };
+    return {
+      letter: pick('dashboard', 'Cover Letter'),
+      cvmaker: pick('cvMaker', 'CV Maker'),
+      ats: pick('cvOptimizer', 'CV Optimizer'),
+      interview: pick('interview', 'Interview Prep'),
+      tracker: pick('jobtracker', 'Job Tracker'),
+      outreach: pick('navLinkedIn', 'Outreach & Email'),
+      header: pick('aiDemoHeader', 'AI Job Search Suite — Example Output'),
+      aiDemoHint: pick('aiDemoHint', 'Tap a tool to preview example output.'),
+    };
+  }, [t]);
 
   const renderPanel = () => {
     if (tab === 'letter') {
