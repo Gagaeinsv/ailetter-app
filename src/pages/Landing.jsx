@@ -13,6 +13,7 @@ import { useAuth } from '../context/AuthContext';
 import LanguageSwitcher from '../components/ui/LanguageSwitcher';
 import HeroMockup from '../components/landing/HeroMockup';
 import AiToolsMockup from '../components/landing/AiToolsMockup';
+import { SEO_ROLE_PAGES } from '../constants/seoRolePages';
 
 const styles = `
   @keyframes landingScroll { 0%{transform:translateX(0)} 100%{transform:translateX(-50%)} }
@@ -1299,20 +1300,36 @@ const Landing = () => {
               >
                 {nc.chromeExt} ↗
               </a>
-              <Link to="/ats-resume-checker" className="text-amber-700 hover:text-amber-900 transition-colors font-semibold">{uiLang === 'uk' ? 'ATS Чекер' : 'ATS Resume Checker'}</Link>
-              <Link to="/linkedin-message" className="text-indigo-600 hover:text-indigo-800 transition-colors">{t('linkedinGen')}</Link>
-              <Link to="/subject-line" className="text-indigo-600 hover:text-indigo-800 transition-colors">Subject Line</Link>
-              <Link to="/cover-letter-ai-developer" className="text-indigo-600 hover:text-indigo-800 transition-colors">{uiLang === 'uk' ? 'Супровідний лист (AI)' : 'AI Developer Cover Letter'}</Link>
-              <Link to="/linkedin-cold-message-templates" className="text-indigo-600 hover:text-indigo-800 transition-colors">{uiLang === 'uk' ? 'Шаблони LinkedIn' : 'LinkedIn Cold Messages'}</Link>
-              <Link to="/freelancer-self-introduction" className="text-indigo-600 hover:text-indigo-800 transition-colors">{uiLang === 'uk' ? 'Фріланс Proposal' : 'Freelancer Pitch'}</Link>
-              <Link to="/cover-letter-project-manager" className="text-indigo-600 hover:text-indigo-800 transition-colors">{uiLang === 'uk' ? 'Лист Project Manager' : 'Project Manager'}</Link>
-              <Link to="/cover-letter-product-manager" className="text-indigo-600 hover:text-indigo-800 transition-colors">{uiLang === 'uk' ? 'Лист Product Manager' : 'Product Manager'}</Link>
-              <Link to="/cover-letter-qa-engineer" className="text-indigo-600 hover:text-indigo-800 transition-colors">{uiLang === 'uk' ? 'Лист QA Engineer' : 'QA Engineer'}</Link>
-              <Link to="/cover-letter-frontend-developer" className="text-indigo-600 hover:text-indigo-800 transition-colors">{uiLang === 'uk' ? 'Лист Frontend Dev' : 'Frontend Developer'}</Link>
-              <Link to="/cover-letter-data-analyst" className="text-indigo-600 hover:text-indigo-800 transition-colors">{uiLang === 'uk' ? 'Лист Data Analyst' : 'Data Analyst'}</Link>
+              <Link to={atsPath} className="text-amber-700 hover:text-amber-900 transition-colors font-semibold">{uiLang === 'uk' ? 'ATS Чекер' : 'ATS Resume Checker'}</Link>
+              <Link to={`${langPrefix}/linkedin-message`} className="text-indigo-600 hover:text-indigo-800 transition-colors">{t('linkedinGen')}</Link>
+              <Link to={`${langPrefix}/subject-line`} className="text-indigo-600 hover:text-indigo-800 transition-colors">Subject Line</Link>
+              <Link to={`${langPrefix}/cover-letter-ai-developer`} className="text-indigo-600 hover:text-indigo-800 transition-colors">{uiLang === 'uk' ? 'Супровідний лист (AI)' : 'AI Developer Cover Letter'}</Link>
+              <Link to={`${langPrefix}/linkedin-cold-message-templates`} className="text-indigo-600 hover:text-indigo-800 transition-colors">{uiLang === 'uk' ? 'Шаблони LinkedIn' : 'LinkedIn Cold Messages'}</Link>
+              <Link to={`${langPrefix}/freelancer-self-introduction`} className="text-indigo-600 hover:text-indigo-800 transition-colors">{uiLang === 'uk' ? 'Фріланс Proposal' : 'Freelancer Pitch'}</Link>
               <Link to="/uk" className="hover:text-slate-900 transition-colors text-slate-600 font-semibold">UA</Link>
               <Link to="/de" className="hover:text-slate-900 transition-colors text-slate-600 font-semibold">DE</Link>
               <Link to="/it" className="hover:text-slate-900 transition-colors text-slate-600 font-semibold">IT</Link>
+            </div>
+          </div>
+          <div className="border-t border-slate-200/80 mt-4 pt-4">
+            <p className="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2.5">
+              {{
+                en: 'Cover Letter Guides by Role',
+                uk: 'Гайди супровідних листів за професіями',
+                de: 'Anschreiben-Vorlagen nach Beruf',
+                it: 'Guide Lettere di Presentazione per Ruolo',
+              }[uiLang] || 'Cover Letter Guides by Role'}
+            </p>
+            <div className="flex flex-wrap gap-x-4 gap-y-1.5 text-xs">
+              {SEO_ROLE_PAGES.map((p) => (
+                <Link
+                  key={p.slug}
+                  to={`${langPrefix}${p.path}`}
+                  className="text-slate-600 hover:text-indigo-700 transition-colors"
+                >
+                  {(p.locales[uiLang] || p.locales.en).roleName}
+                </Link>
+              ))}
             </div>
           </div>
         </div>

@@ -1,4 +1,6 @@
 // src/constants/seoRolePages.js
+import { SEO_ROLE_PAGES_TECH } from './seoRolePagesTech.js';
+import { SEO_ROLE_PAGES_BUSINESS } from './seoRolePagesBusiness.js';
 
 export const SUPPORTED_SEO_LANGS = ['en', 'uk', 'de', 'it'];
 export const PREFIXED_LANGS = ['uk', 'de', 'it'];
@@ -574,4 +576,6 @@ Resto a disposizione per un colloquio conoscitivo.`,
       },
     },
   },
+  ...SEO_ROLE_PAGES_TECH,
+  ...SEO_ROLE_PAGES_BUSINESS,
 ];
