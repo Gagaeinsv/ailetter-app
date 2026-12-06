@@ -409,6 +409,86 @@ ${dictatedText}`;
   });
 };
 
+export const translateAndLocalizeCV = async (cvData, targetLangCode = 'en') => {
+  const LANG_NAMES = {
+    en: 'English',
+    uk: 'Ukrainian',
+    de: 'German',
+    it: 'Italian',
+  };
+  const targetLang = LANG_NAMES[targetLangCode] || 'English';
+
+  const LOCALIZATION_GUIDE = {
+    de: 'Apply German Lebenslauf conventions: crisp nominal style or action phrasing, German month/year or MM/YYYY date format with "heute" for current roles, and standard DACH job titles.',
+    it: 'Apply Italian Curriculum Vitae conventions: natural business Italian verbs, "Presente" / "Attuale" for current roles, and standard Italian role/education terminology.',
+    uk: 'Apply natural modern Ukrainian business terminology (avoid unnatural calques), use "дотепер" for ongoing roles, and keep tech/tool names clean.',
+    en: 'Apply crisp ATS-friendly international English with strong action verbs and "Present" for ongoing roles.',
+  };
+
+  const { photo: _omitPhoto, ...safeCv } = cvData || {};
+  const serialized = JSON.stringify(safeCv).slice(0, 12000);
+
+  const promptText = `You are a senior multilingual career editor. Translate and localize this structured CV JSON into ${targetLang}.
+
+CRITICAL RULES:
+1. Return ONLY valid raw JSON matching the exact input schema — no markdown, no backticks, no prose.
+2. Translate ALL descriptive and structural text fields: profession, summary, skills (keep standard tech tool names like React/SQL/AWS recognizable, translate soft/domain terms), experience (title, duration, achievements), education, languages (language names & proficiency levels in ${targetLang}), certifications, projects (name, description, technologies), courses, awards, publications, and interests.
+3. Preserve fullName, email, phone, linkedin, project link URLs, company proper names, and ALL numeric metrics/percentages verbatim. NEVER invent experience or numbers.
+4. ${LOCALIZATION_GUIDE[targetLangCode] || LOCALIZATION_GUIDE.en}
+5. NEVER use buzzwords like Synergy, Fostered, Leveraged, Transformed, Utilised, Empowered, or Paradigm.
+
+Input CV JSON:
+${serialized}`;
+
+  return await tryEveryModel(async (modelId) => {
+    const text = await callGemini({
+      modelId,
+      temperature: 0.2,
+      maxOutputTokens: 8192,
+      contents: [promptText],
+      responseMimeType: "application/json",
+    });
+    const obj = parseJsonFromModel(text);
+    if (!obj || typeof obj !== "object") throw new Error("Invalid translated CV shape");
+
+    return {
+      fullName: obj.fullName || safeCv.fullName || "",
+      email: obj.email || safeCv.email || "",
+      phone: obj.phone || safeCv.phone || "",
+      location: obj.location || safeCv.location || "",
+      linkedin: obj.linkedin || safeCv.linkedin || "",
+      profession: obj.profession || "",
+      summary: obj.summary || "",
+      skills: Array.isArray(obj.skills) ? obj.skills.map(s => String(s || "").trim()).filter(Boolean) : [],
+      projects: Array.isArray(obj.projects)
+        ? obj.projects.map(p => ({
+            name: String(p?.name || "").trim(),
+            description: String(p?.description || "").trim(),
+            link: String(p?.link || "").trim(),
+            technologies: String(p?.technologies || "").trim(),
+          }))
+        : [],
+      experience: Array.isArray(obj.experience)
+        ? obj.experience.map(e => ({
+            title: String(e?.title || "").trim(),
+            company: String(e?.company || "").trim(),
+            duration: String(e?.duration || "").trim(),
+            achievements: Array.isArray(e?.achievements)
+              ? e.achievements.map(a => String(a || "").trim()).filter(Boolean)
+              : [],
+          }))
+        : [],
+      education: typeof obj.education === "string" ? obj.education : (safeCv.education || ""),
+      languages: Array.isArray(obj.languages) ? obj.languages.map(s => String(s || "").trim()).filter(Boolean) : [],
+      certifications: Array.isArray(obj.certifications) ? obj.certifications.map(s => String(s || "").trim()).filter(Boolean) : [],
+      courses: Array.isArray(obj.courses) ? obj.courses.map(s => String(s || "").trim()).filter(Boolean) : [],
+      awards: Array.isArray(obj.awards) ? obj.awards.map(s => String(s || "").trim()).filter(Boolean) : [],
+      publications: Array.isArray(obj.publications) ? obj.publications.map(s => String(s || "").trim()).filter(Boolean) : [],
+      interests: Array.isArray(obj.interests) ? obj.interests.map(s => String(s || "").trim()).filter(Boolean) : [],
+    };
+  });
+};
+
 export const extractCompanyName = async (jobDescription) => {
   if (!jobDescription || typeof jobDescription !== 'string') return 'Unknown';
   

@@ -20,6 +20,7 @@
       </header>
 
       <div id="statusBox" class="status">Reading current tab...</div>
+      <div id="redFlagBox" class="redflag hidden"></div>
 
       <label class="label" for="jdInput">
         <span>Extracted Job Description</span>
@@ -41,6 +42,18 @@
         <button id="btnLetter" type="button" class="btn btn-secondary">
           ✉️ Generate Tailored Cover Letter
         </button>
+      </div>
+
+      <div id="reviewBanner" class="review-banner hidden">
+        <a
+          id="reviewLink"
+          href="https://chromewebstore.google.com/detail/janlangopieonifeekmaondbdlnlockl/reviews"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Enjoying AI-Letter? Leave a quick 5★ review →
+        </a>
+        <button id="reviewDismiss" type="button" class="review-close" aria-label="Dismiss">×</button>
       </div>
 
       <footer class="footer">

@@ -2,9 +2,10 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { 
   Sparkles, Plus, Trash2, FileText, Download, Briefcase, 
-  GraduationCap, Award, Globe, User, Save, RefreshCw, Check, ArrowUp, ArrowDown 
+  GraduationCap, Award, Globe, User, Save, RefreshCw, Check, ArrowUp, ArrowDown,
+  Upload, Languages
 } from 'lucide-react';
-import { enhanceAchievement, parseVoiceCV } from '../../gemini';
+import { enhanceAchievement, parseVoiceCV, parseCV, translateAndLocalizeCV } from '../../gemini';
 import html2pdf from 'html2pdf.js';
 import html2canvas from 'html2canvas-pro';
 
@@ -52,7 +53,18 @@ export default function CVMakerTab({
       courses: 'Courses',
       awards: 'Awards',
       publications: 'Publications',
-      interests: 'Interests'
+      interests: 'Interests',
+      importPdfBtn: 'Import PDF / LinkedIn PDF',
+      importingPdf: 'Extracting CV...',
+      importPdfHint: 'Upload an existing PDF resume or LinkedIn "Save to PDF" (max 5MB)',
+      importPdfSuccess: 'PDF imported into all CV sections! ✓',
+      importPdfInvalid: 'Please select a PDF file under 5MB.',
+      translateTitle: '✦ 1-Click Translate & EU Localize',
+      translateDesc: 'Translate all CV sections and switch localized headers (e.g. Lebenslauf / Curriculum).',
+      translateBtn: 'Translate & Localize CV',
+      translatingBtn: 'Localizing CV...',
+      translateEmpty: 'Please add or import CV content before translating.',
+      translateSuccess: 'CV translated and localized to {lang}! ✓'
     },
     uk: {
       personal: 'Профіль',
@@ -75,7 +87,18 @@ export default function CVMakerTab({
       courses: 'Курси',
       awards: 'Нагороди',
       publications: 'Публікації',
-      interests: 'Інтереси'
+      interests: 'Інтереси',
+      importPdfBtn: 'Імпорт PDF / LinkedIn PDF',
+      importingPdf: 'Читаємо PDF...',
+      importPdfHint: 'Завантажте готове резюме або PDF з профілю LinkedIn (до 5 МБ)',
+      importPdfSuccess: 'Резюме імпортовано в усі секції! ✓',
+      importPdfInvalid: 'Оберіть PDF-файл розміром до 5 МБ.',
+      translateTitle: '✦ Переклад і локалізація в 1 клік',
+      translateDesc: 'Перекладе всі секції CV та підлаштує заголовки під країну (DE / IT / EN / UK).',
+      translateBtn: 'Перекласти та локалізувати',
+      translatingBtn: 'Переклад...',
+      translateEmpty: 'Спочатку заповніть або імпортуйте дані резюме.',
+      translateSuccess: 'Резюме перекладено та локалізовано ({lang})! ✓'
     },
     de: {
       personal: 'Persönlich',
@@ -98,7 +121,18 @@ export default function CVMakerTab({
       courses: 'Kurse',
       awards: 'Auszeichnungen',
       publications: 'Publikationen',
-      interests: 'Interessen'
+      interests: 'Interessen',
+      importPdfBtn: 'PDF / LinkedIn-PDF importieren',
+      importingPdf: 'PDF wird analysiert...',
+      importPdfHint: 'Vorhandenen Lebenslauf oder LinkedIn-PDF hochladen (max. 5 MB)',
+      importPdfSuccess: 'Lebenslauf erfolgreich aus PDF übernommen! ✓',
+      importPdfInvalid: 'Bitte wählen Sie eine PDF-Datei unter 5 MB.',
+      translateTitle: '✦ 1-Klick Übersetzung & Lokalisierung',
+      translateDesc: 'Übersetzt alle Felder fachgerecht und passt Abschnitts-Titel an (DE / EN / IT / UK).',
+      translateBtn: 'Lebenslauf übersetzen',
+      translatingBtn: 'Übersetze...',
+      translateEmpty: 'Bitte füllen oder importieren Sie zuerst Ihren Lebenslauf.',
+      translateSuccess: 'Lebenslauf auf {lang} lokalisiert! ✓'
     },
     it: {
       personal: 'Personale',
@@ -121,7 +155,18 @@ export default function CVMakerTab({
       courses: 'Corsi',
       awards: 'Premi',
       publications: 'Pubblicazioni',
-      interests: 'Interessi'
+      interests: 'Interessi',
+      importPdfBtn: 'Importa PDF / LinkedIn PDF',
+      importingPdf: 'Estrazione CV...',
+      importPdfHint: 'Carica un CV in PDF o il PDF di LinkedIn (max 5 MB)',
+      importPdfSuccess: 'CV importato in tutte le sezioni! ✓',
+      importPdfInvalid: 'Seleziona un file PDF inferiore a 5 MB.',
+      translateTitle: '✦ Traduzione e Localizzazione 1-Click',
+      translateDesc: 'Traduci tutte le sezioni del CV e adatta le intestazioni al Paese scelto.',
+      translateBtn: 'Traduci e Localizza CV',
+      translatingBtn: 'Traduzione...',
+      translateEmpty: 'Inserisci o importa prima i dati del curriculum.',
+      translateSuccess: 'CV tradotto e localizzato ({lang})! ✓'
     }
   };
 
@@ -191,53 +236,88 @@ export default function CVMakerTab({
   
   const [rawCvText, setRawCvText] = useState('');
   const [aiTextWriting, setAiTextWriting] = useState(false);
+  const [pdfImporting, setPdfImporting] = useState(false);
+  const [translating, setTranslating] = useState(false);
+  const [translateTarget, setTranslateTarget] = useState(uiLang === 'de' ? 'en' : 'de');
+  const pdfImportInputRef = useRef(null);
+
+  const getMonthlyGenKey = () => `gen_count_${new Date().getMonth()}_${new Date().getFullYear()}`;
+  const getMonthlyCount = () => parseInt(localStorage.getItem(getMonthlyGenKey()) || '0', 10);
+
+  const ensureAiCredit = () => {
+    if (isPro) return true;
+    const totalAllowed = 5 + (bonusGenerations || 0);
+    if (getMonthlyCount() >= totalAllowed) {
+      setShowUpgrade(true);
+      return false;
+    }
+    return true;
+  };
+
+  const consumeAiCredit = () => {
+    if (!isPro) {
+      localStorage.setItem(getMonthlyGenKey(), String(getMonthlyCount() + 1));
+    }
+  };
+
+  const normalizeStructuredCvPayload = (parsed, prev, { replaceEmpty = false } = {}) => {
+    const cleanExp = Array.isArray(parsed.experience)
+      ? parsed.experience.map(e => ({
+          title: String(e?.title || '').trim(),
+          company: String(e?.company || '').trim(),
+          duration: String(e?.duration || '').trim(),
+          achievements: Array.isArray(e?.achievements) && e.achievements.length > 0
+            ? e.achievements.map(a => String(a || '').trim()).filter(Boolean)
+            : ['']
+        }))
+      : null;
+
+    const cleanProjects = Array.isArray(parsed.projects)
+      ? parsed.projects.map(p => ({
+          name: String(p?.name || '').trim(),
+          description: String(p?.description || '').trim(),
+          link: String(p?.link || '').trim(),
+          technologies: String(p?.technologies || '').trim()
+        }))
+      : null;
+
+    const pickStr = (val, oldVal) => (replaceEmpty ? (val ?? oldVal) : (val || oldVal || ''));
+    const pickArr = (arr, oldArr) => (
+      Array.isArray(arr) && (replaceEmpty || arr.length > 0) ? arr : oldArr
+    );
+
+    return {
+      ...prev,
+      fullName: pickStr(parsed.fullName, prev.fullName),
+      profession: pickStr(parsed.profession, prev.profession),
+      email: pickStr(parsed.email, prev.email),
+      phone: pickStr(parsed.phone, prev.phone),
+      location: pickStr(parsed.location, prev.location),
+      linkedin: pickStr(parsed.linkedin, prev.linkedin),
+      summary: pickStr(parsed.summary, prev.summary),
+      skills: pickArr(parsed.skills, prev.skills),
+      experience: cleanExp && (replaceEmpty || cleanExp.length > 0) ? cleanExp : prev.experience,
+      education: pickStr(parsed.education, prev.education),
+      languages: pickArr(parsed.languages, prev.languages),
+      projects: cleanProjects && (replaceEmpty || cleanProjects.length > 0) ? cleanProjects : prev.projects,
+      courses: pickArr(parsed.courses, prev.courses),
+      awards: pickArr(parsed.awards, prev.awards),
+      publications: pickArr(parsed.publications, prev.publications),
+      interests: pickArr(parsed.interests, prev.interests),
+      certifications: pickArr(parsed.certifications, prev.certifications)
+    };
+  };
 
   const handleGenerateFromRawText = async () => {
     if (!rawCvText.trim()) return alert('Please enter some text first');
-    
-    const getMonthlyCount = () => {
-      const key = `gen_count_${new Date().getMonth()}_${new Date().getFullYear()}`;
-      return parseInt(localStorage.getItem(key) || '0', 10);
-    };
-
-    if (!isPro) {
-      const totalAllowed = 5 + (bonusGenerations || 0);
-      if (getMonthlyCount() >= totalAllowed) {
-        setShowUpgrade(true);
-        return;
-      }
-    }
+    if (!ensureAiCredit()) return;
 
     setAiTextWriting(true);
     try {
       const parsed = await parseVoiceCV(rawCvText);
       if (parsed && typeof parsed === 'object') {
-        setCvData(prev => ({
-          ...prev,
-          fullName: parsed.fullName || prev.fullName,
-          profession: parsed.profession || prev.profession,
-          email: parsed.email || prev.email,
-          phone: parsed.phone || prev.phone,
-          location: parsed.location || prev.location,
-          linkedin: parsed.linkedin || prev.linkedin,
-          summary: parsed.summary || prev.summary || '',
-          skills: Array.isArray(parsed.skills) ? parsed.skills : prev.skills,
-          experience: Array.isArray(parsed.experience) ? parsed.experience : prev.experience,
-          education: parsed.education || prev.education,
-          languages: Array.isArray(parsed.languages) ? parsed.languages : prev.languages,
-          projects: Array.isArray(parsed.projects) ? parsed.projects : prev.projects,
-          courses: Array.isArray(parsed.courses) ? parsed.courses : prev.courses,
-          awards: Array.isArray(parsed.awards) ? parsed.awards : prev.awards,
-          publications: Array.isArray(parsed.publications) ? parsed.publications : prev.publications,
-          interests: Array.isArray(parsed.interests) ? parsed.interests : prev.interests,
-          certifications: Array.isArray(parsed.certifications) ? parsed.certifications : prev.certifications
-        }));
-        
-        if (!isPro) {
-          const key = `gen_count_${new Date().getMonth()}_${new Date().getFullYear()}`;
-          localStorage.setItem(key, String(getMonthlyCount() + 1));
-        }
-
+        setCvData(prev => normalizeStructuredCvPayload(parsed, prev));
+        consumeAiCredit();
         setRawCvText('');
         showNotification(t.aiFillSuccess);
       }
@@ -246,6 +326,79 @@ export default function CVMakerTab({
       alert('AI Error: Could not generate CV fields. Please try again.');
     } finally {
       setAiTextWriting(false);
+    }
+  };
+
+  const handleImportPdfCV = async (e) => {
+    const file = e.target.files?.[0];
+    if (pdfImportInputRef.current) pdfImportInputRef.current.value = '';
+    if (!file) return;
+
+    const isPdf = file.type === 'application/pdf' || file.name.toLowerCase().endsWith('.pdf');
+    if (!isPdf || file.size > 5 * 1024 * 1024) {
+      alert(t.importPdfInvalid);
+      return;
+    }
+    if (!ensureAiCredit()) return;
+
+    setPdfImporting(true);
+    try {
+      const base64 = await new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const raw = String(reader.result || '');
+          resolve(raw.includes(',') ? raw.split(',')[1] : raw);
+        };
+        reader.onerror = () => reject(new Error('Failed to read PDF'));
+        reader.readAsDataURL(file);
+      });
+
+      const parsed = await parseCV({ inlineData: { mimeType: 'application/pdf', data: base64 } });
+      if (parsed && typeof parsed === 'object') {
+        setCvData(prev => normalizeStructuredCvPayload(parsed, prev));
+        consumeAiCredit();
+        showNotification(t.importPdfSuccess);
+      }
+    } catch (err) {
+      console.error(err);
+      alert('PDF Import failed: ' + (err?.message || 'Please try again.'));
+    } finally {
+      setPdfImporting(false);
+    }
+  };
+
+  const handleTranslateCV = async () => {
+    const hasContent = Boolean(
+      (cvData.profession || '').trim() ||
+      (cvData.summary || '').trim() ||
+      (cvData.education || '').trim() ||
+      cvData.experience.length > 0 ||
+      cvData.skills.length > 0
+    );
+    if (!hasContent) {
+      alert(t.translateEmpty);
+      return;
+    }
+    if (!ensureAiCredit()) return;
+
+    setTranslating(true);
+    try {
+      const translated = await translateAndLocalizeCV(cvData, translateTarget);
+      if (translated && typeof translated === 'object') {
+        setCvData(prev => ({
+          ...normalizeStructuredCvPayload(translated, prev, { replaceEmpty: true }),
+          photo: prev.photo
+        }));
+        if (setUiLang) setUiLang(translateTarget);
+        consumeAiCredit();
+        const langLabel = translateTarget.toUpperCase();
+        showNotification(t.translateSuccess.replace('{lang}', langLabel));
+      }
+    } catch (err) {
+      console.error(err);
+      alert('Translation failed: ' + (err?.message || 'Please try again.'));
+    } finally {
+      setTranslating(false);
     }
   };
 
@@ -1076,27 +1229,52 @@ export default function CVMakerTab({
           {/* LEFT: FORM EDITOR */}
           <div className="xl:col-span-5 space-y-4">
 
-            {/* AI Resume Auto-Writer (Raw Text) */}
+            {/* AI Resume Auto-Writer (PDF Import + Raw Text) */}
             <div className="bg-gradient-to-br from-[#1e293b]/70 to-[#0f172a]/70 border border-[#334155]/60 p-4 rounded-2xl shadow-xl space-y-3">
-              <div className="flex items-center gap-2">
-                <Sparkles className="text-amber-400 w-4 h-4 animate-pulse" />
-                <h3 className="text-xs font-black uppercase tracking-wider text-amber-300">
-                  {t.aiWriterTitle}
-                </h3>
+              <div className="flex items-center justify-between gap-2 flex-wrap">
+                <div className="flex items-center gap-2">
+                  <Sparkles className="text-amber-400 w-4 h-4 animate-pulse" />
+                  <h3 className="text-xs font-black uppercase tracking-wider text-amber-300">
+                    {t.aiWriterTitle}
+                  </h3>
+                </div>
+                <div>
+                  <input
+                    ref={pdfImportInputRef}
+                    type="file"
+                    accept="application/pdf,.pdf"
+                    onChange={handleImportPdfCV}
+                    className="hidden"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => pdfImportInputRef.current?.click()}
+                    disabled={pdfImporting || aiTextWriting}
+                    className="px-3 py-1.5 bg-indigo-500/20 hover:bg-indigo-500/30 border border-indigo-400/40 text-indigo-200 rounded-lg text-[10px] font-bold uppercase tracking-wider flex items-center gap-1.5 transition-all disabled:opacity-50"
+                    title={t.importPdfHint}
+                  >
+                    {pdfImporting ? (
+                      <RefreshCw className="w-3 h-3 animate-spin" />
+                    ) : (
+                      <Upload className="w-3 h-3" />
+                    )}
+                    {pdfImporting ? t.importingPdf : t.importPdfBtn}
+                  </button>
+                </div>
               </div>
               <p className="text-[10px] text-slate-400 leading-normal font-medium">
-                {t.aiWriterDesc}
+                {t.importPdfHint} — {t.aiWriterDesc}
               </p>
               <textarea
                 value={rawCvText}
                 onChange={(e) => setRawCvText(e.target.value)}
                 placeholder={t.aiWriterPlaceholder}
-                disabled={aiTextWriting}
+                disabled={aiTextWriting || pdfImporting}
                 className="w-full h-20 bg-[#0f172a]/80 border border-[#334155] rounded-xl p-3 text-xs text-white placeholder-slate-500 focus:border-indigo-500 outline-none resize-none font-medium custom-scrollbar"
               />
               <button
                 onClick={handleGenerateFromRawText}
-                disabled={aiTextWriting || !rawCvText.trim()}
+                disabled={aiTextWriting || pdfImporting || !rawCvText.trim()}
                 className="w-full py-2.5 bg-gradient-to-r from-amber-500/10 to-indigo-600/10 hover:from-amber-500/20 hover:to-indigo-600/20 text-indigo-300 hover:text-white border border-indigo-500/30 hover:border-indigo-500/50 rounded-xl font-bold text-xs uppercase tracking-wide flex items-center justify-center gap-2 transition-all disabled:opacity-40 disabled:cursor-not-allowed"
               >
                 {aiTextWriting ? (
@@ -1106,6 +1284,51 @@ export default function CVMakerTab({
                 )}
                 {aiTextWriting ? t.aiWriting : t.aiWriterBtn}
               </button>
+            </div>
+
+            {/* 1-Click AI Translate & EU Localize */}
+            <div className="bg-[#1e293b]/50 border border-[#334155]/60 p-3.5 rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div className="space-y-0.5 min-w-0">
+                <div className="flex items-center gap-1.5">
+                  <Languages className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                  <h3 className="text-[11px] font-black uppercase tracking-wider text-emerald-300">
+                    {t.translateTitle}
+                  </h3>
+                </div>
+                <p className="text-[10px] text-slate-400 leading-snug">{t.translateDesc}</p>
+              </div>
+              <div className="flex items-center gap-2 shrink-0">
+                <div className="flex gap-0.5 bg-[#0f172a] rounded-lg p-0.5 border border-[#334155]">
+                  {['en', 'uk', 'de', 'it'].map((code) => (
+                    <button
+                      key={code}
+                      type="button"
+                      onClick={() => setTranslateTarget(code)}
+                      disabled={translating}
+                      className={`px-2 py-1 rounded-md text-[10px] font-black uppercase transition-all ${
+                        translateTarget === code
+                          ? 'bg-emerald-600 text-white'
+                          : 'text-slate-400 hover:text-white'
+                      }`}
+                    >
+                      {code}
+                    </button>
+                  ))}
+                </div>
+                <button
+                  type="button"
+                  onClick={handleTranslateCV}
+                  disabled={translating || pdfImporting}
+                  className="px-3 py-1.5 bg-emerald-600/20 hover:bg-emerald-600/30 border border-emerald-500/40 text-emerald-200 rounded-lg text-[10px] font-bold uppercase tracking-wider flex items-center gap-1.5 transition-all disabled:opacity-50 whitespace-nowrap"
+                >
+                  {translating ? (
+                    <RefreshCw className="w-3 h-3 animate-spin" />
+                  ) : (
+                    <Languages className="w-3 h-3" />
+                  )}
+                  {translating ? t.translatingBtn : t.translateBtn}
+                </button>
+              </div>
             </div>
             
             {/* Section selector tabs */}

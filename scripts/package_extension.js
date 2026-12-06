@@ -1,5 +1,5 @@
 import { execSync } from 'node:child_process';
-import { existsSync, mkdirSync, rmSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, rmSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -7,7 +7,9 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 const rootDir = resolve(__dirname, '..');
 const extDir = resolve(rootDir, 'chrome-extension');
 const outDir = resolve(rootDir, 'dist-extension');
-const outZip = resolve(outDir, 'ailetter-chrome-extension-v1.0.0.zip');
+const manifest = JSON.parse(readFileSync(resolve(extDir, 'manifest.json'), 'utf8'));
+const version = manifest.version || '1.0.0';
+const outZip = resolve(outDir, `ailetter-chrome-extension-v${version}.zip`);
 
 if (!existsSync(outDir)) {
   mkdirSync(outDir, { recursive: true });

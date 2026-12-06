@@ -23,13 +23,22 @@
 
   function detectLocale(hostname, text) {
     const h = (hostname || '').toLowerCase();
-    if (h.includes('stepstone.de') || h.includes('stepstone.at') || h.includes('xing.com') || h.startsWith('de.') || h.endsWith('.de')) {
+    if (
+      h.includes('stepstone.de') ||
+      h.includes('stepstone.at') ||
+      h.includes('stepstone.ch') ||
+      h.includes('xing.com') ||
+      h.includes('arbeitsagentur.de') ||
+      h.includes('monster.de') ||
+      h.startsWith('de.') ||
+      h.endsWith('.de')
+    ) {
       return 'de';
     }
     if (h.includes('djinni.co') || h.includes('dou.ua') || h.includes('work.ua') || h.includes('robota.ua') || h.endsWith('.ua')) {
       return 'uk';
     }
-    if (h.startsWith('it.') || h.endsWith('.it')) {
+    if (h.includes('infojobs.it') || h.includes('subito.it') || h.startsWith('it.') || h.endsWith('.it')) {
       return 'it';
     }
     const sample = (text || '').slice(0, 1200);
@@ -96,7 +105,31 @@
       body = firstText(['[data-id="vacancy-description"]', 'article', 'main']);
     } else if (host.includes('xing.com')) {
       title = firstText(['h1']);
+      company = firstText(['[data-testid="company-name"]', 'a[href*="/pages/"]']);
       body = firstText(['[data-testid="job-details-description"]', 'main', 'article']);
+    } else if (host.includes('arbeitsagentur.de')) {
+      title = firstText(['#detail-kopfbereich-titel', 'h1']);
+      company = firstText(['#detail-kopfbereich-arbeitgeber', '[data-testid="company-name"]']);
+      body = firstText(['#detail-beschreibung-beschreibung', 'main', 'article']);
+    } else if (host.includes('monster.de')) {
+      title = firstText(['[data-testid="jobTitle"]', 'h1']);
+      company = firstText(['[data-testid="company"]', '.company']);
+      body = firstText(['[data-testid="jobDescription"]', '#JobDescription', 'main']);
+    } else if (host.includes('infojobs.it')) {
+      title = firstText(['h1#prefijoPuesto', 'h1']);
+      company = firstText(['[data-testid="company-name"]', '.link-company']);
+      body = firstText(['#job-description', '.ij-OfferDetailPage-description', 'main']);
+    } else if (host.includes('subito.it')) {
+      title = firstText(['h1']);
+      body = firstText(['[class*="AdDescription"]', 'section p', 'main']);
+    } else if (host.includes('welcometothejungle.com')) {
+      title = firstText(['[data-testid="job-title"]', 'h1']);
+      company = firstText(['[data-testid="job-company-name"]', 'header a span']);
+      body = firstText(['[data-testid="job-section-description"]', 'main', 'article']);
+    } else if (host.includes('wellfound.com')) {
+      title = firstText(['h1']);
+      company = firstText(['a[href*="/company/"] h2', 'a[href*="/company/"]']);
+      body = firstText(['[data-test="JobDescription"]', 'main']);
     } else if (host.includes('glassdoor.')) {
       title = firstText(['[data-test="job-title"]', 'h1']);
       company = firstText(['[data-test="employer-name"]']);
@@ -146,8 +179,44 @@
     return `${base}${langPrefix}/ats-resume-checker?${params.toString()}`;
   }
 
+  function analyzeJobRedFlags(text, title) {
+    const clean = cleanText(text);
+    if (!clean) return { level: 'clean', flags: [] };
+    const flags = [];
+    const lower = clean.toLowerCase();
+    const titleLower = String(title || '').toLowerCase();
+
+    if (clean.length < 400) {
+      flags.push('Very brief/vague description');
+    }
+
+    const hasSalary = /(\$|€|£|pln|chf|uah|грн|\bk\b\/?yr|salary|compensation|gehalt|vergütung|ral|stipendio|зарплат)/i.test(clean);
+    if (!hasSalary) {
+      flags.push('No salary range listed');
+    }
+
+    const toxicRe = /\b(rockstar|ninja|guru|like a family|wear many hats|unlimited overtime|fast-paced self-starter only|überstunden abgegolten|stressresistent|familiäres umfeld|flessibilità totale|stress-resistente)\b|сімейна атмосфера|стресостійк/i;
+    if (toxicRe.test(clean)) {
+      flags.push('Overwork buzzwords detected');
+    }
+
+    const isEntryTitle = /\b(junior|intern|internship|werkstudent|praktikum|stage|tirocinio|trainee|стажер|інтерн)\b/i.test(titleLower || clean.slice(0, 180));
+    const heavyYears = /\b([5-9]|1\d)\s*\+?\s*(years?|jahre|anni|років)/i.test(lower);
+    if (isEntryTitle && heavyYears) {
+      flags.push('Junior/intern role asks 5+ yrs');
+    }
+
+    const level = flags.some((f) => f.includes('Overwork') || f.includes('5+ yrs'))
+      ? 'warn'
+      : flags.length > 0
+        ? 'caution'
+        : 'clean';
+    return { level, flags };
+  }
+
   window.__AILETTER_EXTRACTOR__ = {
     extractJobData,
     buildTargetUrl,
+    analyzeJobRedFlags,
   };
 })();
