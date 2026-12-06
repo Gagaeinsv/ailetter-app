@@ -15,6 +15,7 @@ import LinkedInColdMessagesPage from './pages/LinkedInColdMessagesPage';
 import FreelancerSelfIntroductionPage from './pages/FreelancerSelfIntroductionPage';
 import RoleCoverLetterPage from './pages/RoleCoverLetterPage';
 import ATSCheckerPage from './pages/ATSCheckerPage';
+import LinkedInOptimizerPage from './pages/LinkedInOptimizerPage';
 import { SEO_ROLE_PAGES, PREFIXED_LANGS, SUPPORTED_SEO_LANGS } from './constants/seoRolePages';
 import translations from './locales/translations';
 
@@ -93,6 +94,25 @@ const ATS_CHECKER_SEO = {
   },
 };
 
+const LINKEDIN_OPTIMIZER_SEO = {
+  en: {
+    title: 'Free LinkedIn Profile Optimizer & Recruiter SEO | AI-Letter',
+    description: 'Audit your LinkedIn Headline, About section, or PDF export for free. Get a Recruiter Score (0–100), 3 searchable headlines, and missing keywords.',
+  },
+  uk: {
+    title: 'Безкоштовна оптимізація профілю LinkedIn | AI-Letter',
+    description: 'Перевірте Headline, блок About або LinkedIn PDF без реєстрації: оцінка для рекрутерів (0–100), 3 заголовки та пропущені ключові слова.',
+  },
+  de: {
+    title: 'Kostenloser LinkedIn-Profil-Optimizer & SEO-Check | AI-Letter',
+    description: 'Optimieren Sie LinkedIn-Headline, Info-Text oder Profil-PDF kostenlos: Recruiter-Score (0–100), 3 Headlines und fehlende Suchbegriffe.',
+  },
+  it: {
+    title: 'Ottimizzatore Profilo LinkedIn Gratuito | AI-Letter',
+    description: 'Analizza Sommario, Informazioni o PDF LinkedIn gratis: punteggio Recruiter (0–100), 3 headline ottimizzate e parole chiave mancanti.',
+  },
+};
+
 const PageSEO = () => {
   const { pathname: rawPath } = useLocation();
   const { langPrefix, basePath } = parseLocalizedPath(rawPath);
@@ -162,6 +182,13 @@ const PageSEO = () => {
         title: (ATS_CHECKER_SEO[effectiveLang] || ATS_CHECKER_SEO.en).title,
         description: (ATS_CHECKER_SEO[effectiveLang] || ATS_CHECKER_SEO.en).description,
         canonical: buildCanonicalUrl(canonicalLang, '/ats-resume-checker'),
+        ogImage: OG_IMAGE,
+        index: true,
+      },
+      '/linkedin-profile-optimizer': {
+        title: (LINKEDIN_OPTIMIZER_SEO[effectiveLang] || LINKEDIN_OPTIMIZER_SEO.en).title,
+        description: (LINKEDIN_OPTIMIZER_SEO[effectiveLang] || LINKEDIN_OPTIMIZER_SEO.en).description,
+        canonical: buildCanonicalUrl(canonicalLang, '/linkedin-profile-optimizer'),
         ogImage: OG_IMAGE,
         index: true,
       },
@@ -330,6 +357,7 @@ function App() {
                 {ROUTE_PREFIXES.flatMap((prefix) => [
                   <Route key={`${prefix}-home`} path={prefix || '/'} element={<Landing />} />,
                   <Route key={`${prefix}-ats`} path={`${prefix}/ats-resume-checker`} element={<ATSCheckerPage />} />,
+                  <Route key={`${prefix}-liopt`} path={`${prefix}/linkedin-profile-optimizer`} element={<LinkedInOptimizerPage />} />,
                   <Route key={`${prefix}-linkedin`} path={`${prefix}/linkedin-message`} element={<LinkedInGeneratorPage />} />,
                   <Route key={`${prefix}-subject`} path={`${prefix}/subject-line`} element={<SubjectLineGeneratorPage />} />,
                   <Route key={`${prefix}-aidev`} path={`${prefix}/cover-letter-ai-developer`} element={<AIDeveloperCoverLetterPage />} />,

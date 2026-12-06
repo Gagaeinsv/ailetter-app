@@ -1301,6 +1301,7 @@ const Landing = () => {
                 {nc.chromeExt} ↗
               </a>
               <Link to={atsPath} className="text-amber-700 hover:text-amber-900 transition-colors font-semibold">{uiLang === 'uk' ? 'ATS Чекер' : 'ATS Resume Checker'}</Link>
+              <Link to={`${langPrefix}/linkedin-profile-optimizer`} className="text-indigo-700 hover:text-indigo-900 transition-colors font-semibold">{uiLang === 'uk' ? 'LinkedIn Профіль' : 'LinkedIn Optimizer'}</Link>
               <Link to={`${langPrefix}/linkedin-message`} className="text-indigo-600 hover:text-indigo-800 transition-colors">{t('linkedinGen')}</Link>
               <Link to={`${langPrefix}/subject-line`} className="text-indigo-600 hover:text-indigo-800 transition-colors">Subject Line</Link>
               <Link to={`${langPrefix}/cover-letter-ai-developer`} className="text-indigo-600 hover:text-indigo-800 transition-colors">{uiLang === 'uk' ? 'Супровідний лист (AI)' : 'AI Developer Cover Letter'}</Link>

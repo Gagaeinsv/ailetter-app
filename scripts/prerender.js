@@ -517,6 +517,115 @@ const TOOL_FAQS = {
       },
     ],
   },
+  '/linkedin-profile-optimizer': {
+    en: [
+      {
+        q: 'How do I export my LinkedIn profile as a PDF?',
+        a: 'Open your LinkedIn profile, click More, and choose Save to PDF. Upload that PDF or paste your Headline and About section directly into the optimizer.',
+      },
+      {
+        q: 'Is the LinkedIn Profile Optimizer free without sign-up?',
+        a: 'Yes. Guests get 3 free profile audits per day with no account required, and signed-in users receive unlimited checks.',
+      },
+      {
+        q: 'How does optimizing my LinkedIn Headline increase recruiter messages?',
+        a: 'LinkedIn Recruiter search weights Headline keywords and current job titles heavily. Using exact role skills and measurable proof puts your profile higher in search results.',
+      },
+    ],
+    uk: [
+      {
+        q: 'Як експортувати профіль LinkedIn у PDF?',
+        a: 'Відкрийте свій профіль LinkedIn, натисніть кнопку «Ще» (More) та виберіть «Зберегти в PDF» — файл можна завантажити напряму в інструмент.',
+      },
+      {
+        q: 'Чи безкоштовна оптимізація LinkedIn без реєстрації?',
+        a: 'Так, доступно до 3 перевірок на день без входу, а після безкоштовної реєстрації обмеження знімаються.',
+      },
+      {
+        q: 'Як Headline впливає на пошук рекрутерів у LinkedIn?',
+        a: 'Пошук LinkedIn Recruiter насамперед індексує заголовок і ключові навички, тому точні назви стеку й ролі напряму збільшують кількість переглядів і пропозицій.',
+      },
+    ],
+    de: [
+      {
+        q: 'Wie exportiere ich mein LinkedIn-Profil als PDF?',
+        a: 'Öffnen Sie Ihr LinkedIn-Profil, klicken Sie auf „Mehr“ und wählen Sie „Als PDF speichern“. Die Datei können Sie direkt hochladen.',
+      },
+      {
+        q: 'Ist der LinkedIn-Profil-Optimizer ohne Anmeldung kostenlos?',
+        a: 'Ja, Gäste erhalten 3 kostenlose Profil-Audits pro Tag ohne Registrierung; angemeldete Nutzer prüfen unbegrenzt.',
+      },
+      {
+        q: 'Warum verbessert eine optimierte Headline Recruiter-Anfragen?',
+        a: 'Die LinkedIn-Recruiter-Suche gewichtet Headline-Keywords und Jobtitel besonders stark und platziert optimierte Profile deutlich weiter oben.',
+      },
+    ],
+    it: [
+      {
+        q: 'Come scarico il mio profilo LinkedIn in PDF?',
+        a: 'Apri il profilo LinkedIn, clicca su Altro e scegli Salva come PDF, poi carica il file direttamente nell’ottimizzatore.',
+      },
+      {
+        q: 'L’ottimizzatore LinkedIn è gratuito senza registrazione?',
+        a: 'Sì, fino a 3 analisi al giorno senza account e utilizzo illimitato accedendo gratuitamente.',
+      },
+      {
+        q: 'Come aumenta le visite dei recruiter una Headline ottimizzata?',
+        a: 'L’algoritmo di LinkedIn Recruiter dà priorità alle parole chiave presenti in Sommario e titolo lavorativo.',
+      },
+    ],
+  },
+};
+
+const LINKEDIN_OPTIMIZER_PRERENDER = {
+  en: {
+    title: 'Free LinkedIn Profile Optimizer & Recruiter SEO | AI-Letter',
+    description: 'Audit your LinkedIn Headline, About section, or PDF export for free. Get a Recruiter Score (0–100), 3 searchable headlines, and missing keywords.',
+    h1: 'Free LinkedIn Profile Optimizer & Recruiter SEO Audit',
+    lead: 'Upload your LinkedIn Save-to-PDF or paste your Headline and About section to get an instant Recruiter Score (0–100), 3 keyword-rich headlines, and an About rewrite.',
+    h2: 'What the LinkedIn Profile Optimizer Checks',
+    items: [
+      'Recruiter Search Visibility Score (0–100) across Headline, Keywords, and About hook.',
+      '3 Ready-to-Paste Headlines (under 220 characters) built for LinkedIn search ranking.',
+      'Rewritten About summary with a sharp 2-line opening hook before "...see more" and missing hard-skill keywords.',
+    ],
+  },
+  uk: {
+    title: 'Безкоштовна оптимізація профілю LinkedIn | AI-Letter',
+    description: 'Перевірте Headline, блок About або LinkedIn PDF без реєстрації: оцінка для рекрутерів (0–100), 3 заголовки та пропущені ключові слова.',
+    h1: 'Безкоштовна оптимізація профілю LinkedIn для пошуку рекрутерів',
+    lead: 'Завантажте LinkedIn PDF або вставте Headline і текст «About», щоб отримати оцінку видимості (0–100), 3 заголовки для пошуку та оновлений опис.',
+    h2: 'Що перевіряє LinkedIn Profile Optimizer',
+    items: [
+      'Оцінка видимості профілю в пошуку рекрутерів (0–100) по Headline, ключах та About.',
+      '3 готові варіанти Headline (до 220 символів) під релевантні пошукові запити.',
+      'Оновлений блок About із сильним початком у перших двох рядках та переліком пропущених навичок.',
+    ],
+  },
+  de: {
+    title: 'Kostenloser LinkedIn-Profil-Optimizer & SEO-Check | AI-Letter',
+    description: 'Optimieren Sie LinkedIn-Headline, Info-Text oder Profil-PDF kostenlos: Recruiter-Score (0–100), 3 Headlines und fehlende Suchbegriffe.',
+    h1: 'Kostenloser LinkedIn-Profil-Optimizer & Recruiter-SEO-Check',
+    lead: 'Laden Sie Ihr LinkedIn-PDF hoch oder fügen Sie Headline und Info-Text ein: Recruiter-Score (0–100), 3 suchoptimierte Headlines und ein starker Info-Text.',
+    h2: 'Was der LinkedIn-Profil-Optimizer analysiert',
+    items: [
+      'Recruiter-Sichtbarkeits-Score (0–100) für Headline, Suchbegriffe und Info-Abschnitt.',
+      '3 suchoptimierte Headlines (maximal 220 Zeichen) für besseres Ranking bei Recruitern.',
+      'Überarbeiteter Info-Text mit starkem Einstieg vor „...mehr anzeigen“ und fehlenden Keywords.',
+    ],
+  },
+  it: {
+    title: 'Ottimizzatore Profilo LinkedIn Gratuito | AI-Letter',
+    description: 'Analizza Sommario, Informazioni o PDF LinkedIn gratis: punteggio Recruiter (0–100), 3 headline ottimizzate e parole chiave mancanti.',
+    h1: 'Ottimizzatore Profilo LinkedIn Gratuito & Audit SEO Recruiter',
+    lead: 'Carica il PDF del tuo profilo LinkedIn o incolla Sommario e Informazioni per ottenere punteggio Recruiter (0–100), 3 headline e bio riscritta.',
+    h2: 'Cosa valuta LinkedIn Profile Optimizer',
+    items: [
+      'Punteggio di visibilità nelle ricerche Recruiter (0–100) su Sommario, parole chiave e Informazioni.',
+      '3 Headline pronte (entro 220 caratteri) ottimizzate per i filtri dei recruiter.',
+      'Sezione Informazioni riscritta con apertura efficace nelle prime 2 righe e lista parole chiave mancanti.',
+    ],
+  },
 };
 
 const ATS_CHECKER_PRERENDER = {
@@ -677,6 +786,7 @@ function buildBaseRoutesForLang(lang) {
   const dict = translations[lang] || translations.en;
   const homeCopy = HOME_COPY[lang] || HOME_COPY.en;
   const atsCopy = ATS_CHECKER_PRERENDER[lang] || ATS_CHECKER_PRERENDER.en;
+  const liOptCopy = LINKEDIN_OPTIMIZER_PRERENDER[lang] || LINKEDIN_OPTIMIZER_PRERENDER.en;
 
   const basePages = [
     {
@@ -699,6 +809,21 @@ function buildBaseRoutesForLang(lang) {
         {
           h2: atsCopy.h2,
           items: atsCopy.items,
+        },
+      ],
+      changefreq: 'weekly',
+      priority: '0.95',
+    },
+    {
+      basePath: '/linkedin-profile-optimizer',
+      title: liOptCopy.title,
+      description: liOptCopy.description,
+      h1: liOptCopy.h1,
+      lead: liOptCopy.lead,
+      sections: [
+        {
+          h2: liOptCopy.h2,
+          items: liOptCopy.items,
         },
       ],
       changefreq: 'weekly',
@@ -904,6 +1029,7 @@ function escapeHtml(str) {
 function buildNavHtml(lang, basePath) {
   const dict = translations[lang] || translations.en;
   const atsNavTitle = (ATS_CHECKER_PRERENDER[lang] || ATS_CHECKER_PRERENDER.en).title;
+  const liOptNavTitle = (LINKEDIN_OPTIMIZER_PRERENDER[lang] || LINKEDIN_OPTIMIZER_PRERENDER.en).title;
   const roleLinks = SEO_ROLE_PAGES.map((p) => {
     const loc = p.locales[lang] || p.locales.en;
     return `<li><a href="${buildUrl(lang, p.path)}">${escapeHtml(loc.roleName)}</a></li>`;
@@ -918,6 +1044,7 @@ function buildNavHtml(lang, basePath) {
     <ul>
       <li><a href="${buildUrl(lang, '/')}">${escapeHtml(dict.seoHomeTitle)}</a></li>
       <li><a href="${buildUrl(lang, '/ats-resume-checker')}">${escapeHtml(atsNavTitle)}</a></li>
+      <li><a href="${buildUrl(lang, '/linkedin-profile-optimizer')}">${escapeHtml(liOptNavTitle)}</a></li>
       <li><a href="${buildUrl(lang, '/linkedin-message')}">${escapeHtml(dict.seoLinkedInTitle)}</a></li>
       <li><a href="${buildUrl(lang, '/subject-line')}">${escapeHtml(dict.seoSubjectTitle)}</a></li>
       <li><a href="${buildUrl(lang, '/cover-letter-ai-developer')}">${escapeHtml(dict.seoAIDevTitle)}</a></li>

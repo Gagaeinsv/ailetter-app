@@ -340,6 +340,9 @@ export default function RoleCoverLetterPage({ roleConfig }) {
           <Link to={`${langPrefix}/ats-resume-checker`} className="px-3 py-1.5 rounded-lg bg-indigo-500/20 border border-indigo-500/30 hover:bg-indigo-500/30 text-indigo-300 font-semibold transition-colors">
             ATS Resume Checker 🔥
           </Link>
+          <Link to={`${langPrefix}/linkedin-profile-optimizer`} className="px-3 py-1.5 rounded-lg bg-emerald-500/15 border border-emerald-500/30 hover:bg-emerald-500/25 text-emerald-300 font-semibold transition-colors">
+            LinkedIn Optimizer
+          </Link>
           <Link to={`${langPrefix}/cover-letter-ai-developer`} className="px-3 py-1.5 rounded-lg bg-slate-800/70 hover:bg-slate-700 text-slate-300 transition-colors">
             AI Developer
           </Link>

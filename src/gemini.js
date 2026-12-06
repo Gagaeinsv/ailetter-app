@@ -1707,3 +1707,97 @@ export const analyzePublicCV = async ({ cvText = '', cvFilePart = null, jobDescr
   const analysis = await analyzeCV(parsedProfile, jobDescription, { outputLanguage });
   return { ...analysis, parsedProfile };
 };
+
+export const optimizeLinkedInProfile = async ({
+  headline = '',
+  about = '',
+  targetRole = '',
+  jobDescription = '',
+  pdfFilePart = null,
+  outputLanguage = 'English',
+} = {}) => {
+  const cleanHeadline = String(headline || '').trim().slice(0, 400);
+  const cleanAbout = String(about || '').trim().slice(0, 4500);
+  const cleanRole = String(targetRole || '').trim().slice(0, 200);
+  const cleanJd = String(jobDescription || '').trim().slice(0, 3000);
+  const requireMultimodal = Boolean(pdfFilePart) && (cleanHeadline.length + cleanAbout.length < 60);
+
+  const promptText = `You are a Senior Technical Recruiter and LinkedIn Search Algorithm (Recruiter SEO) specialist. Audit and optimize the candidate's LinkedIn profile to maximize recruiter search visibility and profile-to-interview conversion.
+
+Output language for ALL string values (except JSON keys): ${outputLanguage}.
+Return ONLY a valid raw JSON object matching this exact schema (no markdown, no backticks):
+{
+  "overallScore": <integer 0-100>,
+  "breakdown": {
+    "headline": <integer 0-100>,
+    "keywords": <integer 0-100>,
+    "about": <integer 0-100>
+  },
+  "verdict": "2-4 word sharp assessment (e.g. 'Strong Search Fit', 'Weak Headline Hook', 'Needs Hard Skills')",
+  "headlines": [
+    { "style": "Search-Keyword Rich", "text": "<= 220 characters" },
+    { "style": "Metric & Impact Driven", "text": "<= 220 characters" },
+    { "style": "Direct Role + Value", "text": "<= 220 characters" }
+  ],
+  "optimizedAbout": "Full rewritten About section in plain text: 3 concise paragraphs separated by blank lines. First 2 lines must act as a punchy hook visible before '...see more'.",
+  "missingKeywords": ["up to 8 high-intent hard skills, tools, or role titles recruiters search for"],
+  "quickFixes": [
+    "Concrete action 1 to improve profile visibility",
+    "Concrete action 2",
+    "Concrete action 3"
+  ]
+}
+
+CRITICAL RULES:
+- Every headline in "headlines" MUST be strictly <= 220 characters.
+- NEVER invent fake numbers, companies, degrees, or years not present in the input text or attached LinkedIn PDF. Where metrics are absent, insert clear placeholders like [X%] or [N] so the candidate fills real figures.
+- missingKeywords must contain real technical/domain hard skills or job titles only (no soft skills).
+- NEVER use buzzwords: Synergy, Fostered, Leveraged, Transformed, Utilised, Empowered, Paradigm.
+
+Target Role: ${cleanRole || 'Inferred from profile'}
+${cleanHeadline ? `Current Headline:\n${cleanHeadline}\n` : ''}
+${cleanAbout ? `Current About / Profile Text:\n${cleanAbout}\n` : (pdfFilePart ? 'Analyze the attached LinkedIn Profile PDF.\n' : '')}
+${cleanJd ? `Target Job Description (optional):\n${cleanJd}` : ''}`.trim();
+
+  const contents = [promptText, ...(pdfFilePart ? [pdfFilePart] : [])];
+
+  return await tryEveryModel(async (modelId) => {
+    const text = await callGemini({
+      modelId,
+      temperature: 0.4,
+      maxOutputTokens: 2800,
+      contents,
+      responseMimeType: "application/json",
+    });
+    const raw = parseJsonFromModel(text);
+    const clamp = (n, fb = 55) => {
+      const v = Number(n);
+      return Number.isFinite(v) ? Math.max(0, Math.min(100, Math.round(v))) : fb;
+    };
+    return {
+      overallScore: clamp(raw?.overallScore, 60),
+      breakdown: {
+        headline: clamp(raw?.breakdown?.headline, 55),
+        keywords: clamp(raw?.breakdown?.keywords, 50),
+        about: clamp(raw?.breakdown?.about, 58),
+      },
+      verdict: String(raw?.verdict || 'Needs Polish').trim(),
+      headlines: Array.isArray(raw?.headlines)
+        ? raw.headlines
+            .map((h) => ({
+              style: String(h?.style || 'Option').trim(),
+              text: String(h?.text || '').trim().slice(0, 220),
+            }))
+            .filter((h) => h.text)
+            .slice(0, 3)
+        : [],
+      optimizedAbout: String(raw?.optimizedAbout || '').trim(),
+      missingKeywords: Array.isArray(raw?.missingKeywords)
+        ? raw.missingKeywords.map((k) => String(k || '').trim()).filter(Boolean).slice(0, 8)
+        : [],
+      quickFixes: Array.isArray(raw?.quickFixes)
+        ? raw.quickFixes.map((q) => String(q || '').trim()).filter(Boolean).slice(0, 3)
+        : [],
+    };
+  }, { requireMultimodal });
+};

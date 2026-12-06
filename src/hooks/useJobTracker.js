@@ -53,6 +53,8 @@ function normalizeJobFromStorage(j) {
     notes: String(j.notes || ''),
     status: ['applied', 'interview', 'offer', 'rejected'].includes(j.status) ? j.status : 'applied',
     date: typeof j.date === 'string' ? j.date : new Date().toISOString().slice(0, 10),
+    linkedCvId: j.linkedCvId ? String(j.linkedCvId) : '',
+    linkedCvName: String(j.linkedCvName || ''),
     id,
     updatedAt,
   };
@@ -79,6 +81,8 @@ function toFsDoc(job) {
     notes: job.notes ?? '',
     status: job.status ?? 'applied',
     date: job.date ?? '',
+    linkedCvId: job.linkedCvId ? String(job.linkedCvId) : '',
+    linkedCvName: String(job.linkedCvName || ''),
     updatedAt: typeof job.updatedAt === 'number' ? job.updatedAt : (typeof id === 'number' ? id : Date.now()),
   };
 }

@@ -15,7 +15,7 @@ const daysSince = (dateStr) => {
   return Math.floor((Date.now() - new Date(dateStr).getTime()) / 86400000);
 };
 
-const JobCard = ({ job, onEdit, onDelete, onStatusChange, dict }) => {
+const JobCard = ({ job, onEdit, onDelete, onStatusChange, onOpenCv, dict }) => {
   const t = (k, fb) => dict?.[k] || fb;
   const STATUSES = getStatuses(dict);
   const st   = STATUSES.find(s => s.key === job.status) || STATUSES[0];
@@ -47,6 +47,17 @@ const JobCard = ({ job, onEdit, onDelete, onStatusChange, dict }) => {
           </span>
         )}
       </div>
+      {job.linkedCvName && (
+        <button
+          type="button"
+          onClick={() => onOpenCv && onOpenCv(job)}
+          className="inline-flex items-center gap-1.5 max-w-full px-2.5 py-1 rounded-lg bg-indigo-500/10 hover:bg-indigo-500/20 border border-indigo-500/25 text-[10px] font-bold text-indigo-300 truncate transition-colors"
+          title="Open attached CV in CV Maker"
+        >
+          <span>📄</span>
+          <span className="truncate">{job.linkedCvName}</span>
+        </button>
+      )}
       {job.url && (
         <a href={job.url} target="_blank" rel="noopener noreferrer"
           className="text-[10px] text-indigo-400 hover:text-indigo-300 truncate block transition-colors">
@@ -57,10 +68,19 @@ const JobCard = ({ job, onEdit, onDelete, onStatusChange, dict }) => {
   );
 };
 
-const JobForm = ({ initial, onSave, onCancel, dict }) => {
+const JobForm = ({ initial, savedCvs = [], onSave, onCancel, dict }) => {
   const t = (k, fb) => dict?.[k] || fb;
   const STATUSES = getStatuses(dict);
-  const [form, setForm] = useState(initial || { company: '', role: '', url: '', notes: '', status: 'applied', date: new Date().toISOString().slice(0, 10) });
+  const [form, setForm] = useState(initial || {
+    company: '',
+    role: '',
+    url: '',
+    notes: '',
+    status: 'applied',
+    date: new Date().toISOString().slice(0, 10),
+    linkedCvId: '',
+    linkedCvName: '',
+  });
   const set = (k, v) => setForm(f => ({ ...f, [k]: v }));
 
   return (
@@ -98,6 +118,35 @@ const JobForm = ({ initial, onSave, onCancel, dict }) => {
           className="w-full bg-[#0f172a] border border-[#334155] rounded-xl px-3 py-2 text-sm text-white outline-none focus:border-[#6366f1] transition-colors" />
       </div>
       <div>
+        <label className="text-[9px] font-black text-slate-500 uppercase tracking-widest block mb-1">{t('trackerCvVersion', 'Attached CV Version')}</label>
+        {savedCvs.length > 0 ? (
+          <select
+            value={form.linkedCvId || ''}
+            onChange={(e) => {
+              const selectedId = e.target.value;
+              const match = savedCvs.find((c) => String(c.id) === selectedId);
+              setForm((f) => ({
+                ...f,
+                linkedCvId: selectedId,
+                linkedCvName: match ? (match.fileName || match.profession || 'Saved CV') : '',
+              }));
+            }}
+            className="w-full bg-[#0f172a] border border-[#334155] rounded-xl px-3 py-2 text-sm text-white outline-none focus:border-[#6366f1] transition-colors"
+          >
+            <option value="">{t('trackerNoCv', '— No CV attached —')}</option>
+            {savedCvs.map((cv) => (
+              <option key={cv.id} value={String(cv.id)}>
+                {cv.fileName || cv.profession || 'Saved CV'}
+              </option>
+            ))}
+          </select>
+        ) : (
+          <p className="text-[11px] text-slate-500 bg-[#0f172a]/60 border border-[#334155]/60 rounded-xl px-3 py-2">
+            {t('trackerNoSavedCvs', 'Save a CV in CV Maker to attach versions here.')}
+          </p>
+        )}
+      </div>
+      <div>
         <label className="text-[9px] font-black text-slate-500 uppercase tracking-widest block mb-1">{t('trackerNotes', 'Notes')}</label>
         <textarea value={form.notes} onChange={e => set('notes', e.target.value)} rows={2}
           placeholder="Interview date, contact name, salary range..."
@@ -131,6 +180,10 @@ const JobTrackerTab = ({
   setTrackerEditJob,
   trackerAddDate,
   setTrackerAddDate,
+  savedCvs = [],
+  handleSelectSavedCv,
+  setActiveTab,
+  showNotification,
 }) => {
   const t = (k, fb) => dict?.[k] || fb;
   const STATUSES = getStatuses(dict);
@@ -182,6 +235,18 @@ const JobTrackerTab = ({
   };
   const changeStatus = (id, status) => patchTrackerJob?.(id, { status });
 
+  const openLinkedCv = (job) => {
+    const match = savedCvs.find((c) => String(c.id) === String(job.linkedCvId))
+      || savedCvs.find((c) => c.fileName === job.linkedCvName);
+    if (match && handleSelectSavedCv) {
+      handleSelectSavedCv(match);
+    }
+    if (setActiveTab) setActiveTab('cv-maker');
+    if (showNotification && job.linkedCvName) {
+      showNotification(`Opened CV: ${job.linkedCvName}`);
+    }
+  };
+
   const filtered = jobs.filter(j => {
     const matchStatus = filterStatus === 'all' || j.status === filterStatus;
     const matchSearch = !search || j.company?.toLowerCase().includes(search.toLowerCase()) || j.role?.toLowerCase().includes(search.toLowerCase());
@@ -228,7 +293,8 @@ const JobTrackerTab = ({
         {(showForm || editJob) && (
           <div className="mb-6">
             <JobForm
-              initial={editJob || (prefilledDate ? { company: '', role: '', url: '', notes: '', status: 'applied', date: prefilledDate } : undefined)}
+              initial={editJob || (prefilledDate ? { company: '', role: '', url: '', notes: '', status: 'applied', date: prefilledDate, linkedCvId: '', linkedCvName: '' } : undefined)}
+              savedCvs={savedCvs}
               onSave={editJob ? updateJob : addJob}
               onCancel={() => { setShowForm(false); setEditJob(null); setPrefilledDate(''); }}
               dict={dict}
@@ -272,6 +338,7 @@ const JobTrackerTab = ({
                 onEdit={(j) => { setEditJob(j); setShowForm(false); }}
                 onDelete={deleteJob}
                 onStatusChange={changeStatus}
+                onOpenCv={openLinkedCv}
                 dict={dict}
               />
             ))}
