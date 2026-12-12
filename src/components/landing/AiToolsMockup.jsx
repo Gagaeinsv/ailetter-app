@@ -58,7 +58,7 @@ const AiToolsMockup = ({ t, activeTab, onChangeTab }) => {
       return (
         <div className="space-y-3">
           <div className="flex items-center justify-between">
-            <div className="text-[10px] font-black uppercase tracking-widest text-slate-500">{labels.letter}</div>
+            <div className="text-[10px] font-black uppercase tracking-widest text-slate-300">{labels.letter}</div>
             <div className="flex gap-1">
               {['Standard', 'Modern', 'Creative'].map((temp, i) => (
                 <span key={temp} className={`text-[8px] font-bold px-1.5 py-0.5 rounded border ${i === 1 ? 'bg-indigo-600/20 border-indigo-500/30 text-indigo-300' : 'bg-slate-900/50 border-white/5 text-slate-400'}`}>{temp}</span>
@@ -70,7 +70,7 @@ const AiToolsMockup = ({ t, activeTab, onChangeTab }) => {
               <span className="w-5 h-5 rounded-full bg-indigo-500 flex items-center justify-center text-[10px] text-white font-black">AJ</span>
               <div>
                 <div className="text-[10px] font-bold text-white">Alex Johnson</div>
-                <div className="text-[8px] text-slate-500">Product Designer</div>
+                <div className="text-[8px] text-slate-300">Product Designer</div>
               </div>
             </div>
             <p className="italic text-slate-400">Dear Hiring Manager,</p>
@@ -90,26 +90,26 @@ const AiToolsMockup = ({ t, activeTab, onChangeTab }) => {
       return (
         <div className="space-y-3">
           <div className="flex items-center justify-between">
-            <div className="text-[10px] font-black uppercase tracking-widest text-slate-500">{labels.cvmaker}</div>
-            <div className="text-[9px] font-bold text-indigo-400 bg-indigo-500/10 px-2 py-0.5 rounded-full">✨ Magic AI Active</div>
+            <div className="text-[10px] font-black uppercase tracking-widest text-slate-300">{labels.cvmaker}</div>
+            <div className="text-[9px] font-bold text-indigo-300 bg-indigo-500/10 px-2 py-0.5 rounded-full">✨ Magic AI Active</div>
           </div>
           <div className="rounded-xl border border-white/5 bg-[#111827] shadow-xl p-3 text-[10.5px] leading-relaxed text-slate-300 space-y-2">
             <div className="flex items-center justify-between border-b border-white/5 pb-2">
               <span className="text-[9.5px] font-bold text-white">Alex Johnson — CV</span>
-              <span className="text-[8.5px] text-indigo-400 font-bold">Template: Modern</span>
+              <span className="text-[8.5px] text-indigo-300 font-bold">Template: Modern</span>
             </div>
             
             <div className="grid grid-cols-2 gap-2 text-[9px] border-b border-white/5 pb-2">
-              <div><span className="text-slate-500">Email:</span> alex@example.com</div>
-              <div><span className="text-slate-500">Phone:</span> +1 234 567 890</div>
+              <div><span className="text-slate-300">Email:</span> alex@example.com</div>
+              <div><span className="text-slate-300">Phone:</span> +1 234 567 890</div>
             </div>
 
             <div className="space-y-1">
-              <div className="text-[8.5px] font-black text-slate-500 uppercase tracking-widest">Work Experience</div>
+              <div className="text-[8.5px] font-black text-slate-300 uppercase tracking-widest">Work Experience</div>
               <div className="bg-[#1e293b]/40 rounded-lg p-2 border border-white/5 space-y-1">
                 <div className="flex justify-between text-[9.5px] font-bold text-white">
                   <span>Product Designer</span>
-                  <span className="text-slate-500">Spotify · Present</span>
+                  <span className="text-slate-300">Spotify · Present</span>
                 </div>
                 <p className="text-[8.5px] text-slate-400 leading-normal">
                   • Led core UI redesign of Spotify's Web Player, boosting active user retention by 34%.
@@ -125,7 +125,7 @@ const AiToolsMockup = ({ t, activeTab, onChangeTab }) => {
       return (
         <div className="space-y-3">
           <div className="flex items-center justify-between">
-            <div className="text-[10px] font-black uppercase tracking-widest text-slate-500">{labels.ats}</div>
+            <div className="text-[10px] font-black uppercase tracking-widest text-slate-300">{labels.ats}</div>
             <div className="text-[10px] font-black text-emerald-400">ATS Score: 85%</div>
           </div>
           <div className="h-1.5 rounded-full bg-slate-800 overflow-hidden">
@@ -179,7 +179,7 @@ const AiToolsMockup = ({ t, activeTab, onChangeTab }) => {
       ];
       return (
         <div className="space-y-3">
-          <div className="text-[10px] font-black uppercase tracking-widest text-slate-500">{labels.interview}</div>
+          <div className="text-[10px] font-black uppercase tracking-widest text-slate-300">{labels.interview}</div>
           <div className="space-y-2">
             {items.map((it, idx) => (
               <div key={idx} className="rounded-xl border border-indigo-500/15 bg-indigo-500/5 p-3">
@@ -201,7 +201,7 @@ const AiToolsMockup = ({ t, activeTab, onChangeTab }) => {
       return (
         <div className="space-y-3">
           <div className="flex items-center justify-between">
-            <div className="text-[10px] font-black uppercase tracking-widest text-slate-500">{labels.tracker}</div>
+            <div className="text-[10px] font-black uppercase tracking-widest text-slate-300">{labels.tracker}</div>
             <div className="text-[9px] font-black text-amber-400 bg-amber-500/10 border border-amber-500/20 rounded-full px-2 py-0.5">⏰ Follow-up ready</div>
           </div>
           <div className="space-y-2">
@@ -240,11 +240,11 @@ const AiToolsMockup = ({ t, activeTab, onChangeTab }) => {
 
     return (
       <div className="space-y-3">
-        <div className="text-[10px] font-black uppercase tracking-widest text-slate-500">{labels.outreach}</div>
+        <div className="text-[10px] font-black uppercase tracking-widest text-slate-300">{labels.outreach}</div>
         <div className="rounded-xl border border-sky-500/15 bg-sky-500/5 p-3 space-y-2">
           <div className="flex items-center justify-between border-b border-sky-500/10 pb-1">
             <span className="text-[8px] font-black uppercase tracking-wider text-sky-400">LinkedIn Easy Apply Intro</span>
-            <span className="text-[8px] text-sky-400/70 font-semibold">Copy ready ✓</span>
+            <span className="text-[8px] text-sky-300 font-semibold">Copy ready ✓</span>
           </div>
           <p className="text-[10.5px] text-slate-200 leading-relaxed italic">
             "Hi — the part of your JD about simplifying complex workflows stood out. I’ve shipped UX improvements end‑to‑end and I’m comfortable partnering tightly with engineering to hit deadlines."
@@ -269,12 +269,12 @@ const AiToolsMockup = ({ t, activeTab, onChangeTab }) => {
         <span className="w-2.5 h-2.5 rounded-full bg-[#ff5f57]" />
         <span className="w-2.5 h-2.5 rounded-full bg-[#febc2e]" />
         <span className="w-2.5 h-2.5 rounded-full bg-[#28c840]" />
-        <span className="flex-1 text-center text-[10px] text-slate-500 font-bold tracking-wider">{labels.header}</span>
+        <span className="flex-1 text-center text-[10px] text-slate-300 font-bold tracking-wider">{labels.header}</span>
       </div>
 
       <div className="flex" style={{ height: BODY_H, maxHeight: BODY_H }}>
         <div className="w-[145px] shrink-0 border-r border-white/5 p-3.5 space-y-2.5">
-          <div className="text-[9px] font-black text-slate-500 tracking-wider">AI SUITE PREVIEW</div>
+          <div className="text-[9px] font-black text-slate-300 tracking-wider">AI SUITE PREVIEW</div>
           {TABS.map((t1) => (
             <button
               type="button"
@@ -282,14 +282,14 @@ const AiToolsMockup = ({ t, activeTab, onChangeTab }) => {
               onClick={() => setTab(t1.key)}
               className={[
                 'w-full text-left rounded-xl px-2.5 py-2 flex items-center gap-2 transition-all',
-                tab === t1.key ? 'bg-indigo-600 text-white shadow-lg shadow-indigo-600/15' : 'text-slate-500 hover:text-white hover:bg-white/5',
+                tab === t1.key ? 'bg-indigo-600 text-white shadow-lg shadow-indigo-600/15' : 'text-slate-300 hover:text-white hover:bg-white/5',
               ].join(' ')}
             >
               <span className="text-sm shrink-0">{t1.icon}</span>
               <span className="text-[10.5px] font-black truncate">{labels[t1.key]}</span>
             </button>
           ))}
-          <div className="mt-auto pt-4 text-[9px] text-slate-600 leading-normal border-t border-white/5 font-medium">
+          <div className="mt-auto pt-4 text-[9px] text-slate-300 leading-normal border-t border-white/5 font-medium">
             {labels.aiDemoHint}
           </div>
         </div>

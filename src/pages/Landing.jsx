@@ -775,6 +775,7 @@ const Landing = () => {
         )}
       </header>
 
+      <main>
       {/* HERO */}
       <section className="relative pt-24 md:pt-28 pb-16 md:pb-24 bg-grid-light border-b border-slate-200/80">
         <div className="max-w-7xl mx-auto px-4 md:px-6">
@@ -815,7 +816,7 @@ const Landing = () => {
               <p className="fu fu4 text-xs text-slate-500 font-medium mb-5">{t('ctaSubtext')}</p>
 
               <div className="fu fu5 flex flex-wrap items-center justify-center lg:justify-start gap-2">
-                <span className="text-[11px] font-semibold text-slate-400 mr-1">{nc.noSignupLabel}</span>
+                <span className="text-[11px] font-semibold text-slate-600 mr-1">{nc.noSignupLabel}</span>
                 <Link to={`${langPrefix}/linkedin-message`} className="text-[11px] font-semibold text-slate-700 hover:text-slate-900 bg-slate-100 hover:bg-slate-200/80 px-2.5 py-1 rounded-lg transition-colors">
                   LinkedIn Note
                 </Link>
@@ -893,7 +894,7 @@ const Landing = () => {
                   <div className="w-10 h-10 rounded-xl bg-indigo-50 border border-indigo-100 flex items-center justify-center text-indigo-600">
                     <StepIcon className="w-5 h-5" />
                   </div>
-                  <span className="font-mono text-xs font-bold text-slate-400">{step.num}</span>
+                  <span className="font-mono text-xs font-bold text-slate-600">{step.num}</span>
                 </div>
                 <h3 className="text-base font-extrabold text-slate-900 mb-2">{step.title}</h3>
                 <p className="text-sm text-slate-600 leading-relaxed">{step.desc}</p>
@@ -945,7 +946,7 @@ const Landing = () => {
                           <Link
                             to={item.href}
                             onClick={(e) => e.stopPropagation()}
-                            className="inline-flex items-center gap-1 text-[11px] font-bold text-indigo-600 hover:text-indigo-700 shrink-0"
+                            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-xs font-bold text-indigo-700 shrink-0 transition-colors"
                           >
                             <span>{nc.tryTool}</span>
                             <ArrowRight className="w-3 h-3" />
@@ -1264,10 +1265,11 @@ const Landing = () => {
                 {nc.atsCta}
               </Link>
             </div>
-            <p className="text-xs text-slate-400 mt-5">{t('ctaSubtext')}</p>
+            <p className="text-xs text-slate-300 mt-5">{t('ctaSubtext')}</p>
           </div>
         </div>
       </section>
+      </main>
 
       {/* FOOTER */}
       <footer className="border-t border-slate-200 bg-slate-50 pt-10 pb-8 px-4 md:px-6">
@@ -1277,43 +1279,43 @@ const Landing = () => {
               <img src="/android-chrome-192x192.png" alt="AI-Letter" className="w-7 h-7 rounded-lg border border-slate-200" />
               AI-Letter
             </div>
-            <p className="text-slate-500 text-xs">{t('footerDesc')}</p>
+            <p className="text-slate-600 text-xs">{t('footerDesc')}</p>
             <div className="flex items-center gap-5 text-xs text-slate-600">
-              <Link to="/linkedin-message" className="hover:text-slate-900 transition-colors">LinkedIn Tool</Link>
-              <Link to="/subject-line" className="hover:text-slate-900 transition-colors">Subject Lines</Link>
-              <a href="mailto:support@ailetter.pro" className="hover:text-slate-900 transition-colors">support@ailetter.pro</a>
-              <a href="https://www.producthunt.com/products/ailetter-2/reviews/new?utm_source=badge-product_review&utm_medium=badge&utm_source=badge-ailetter&#0045;2" target="_blank" rel="noopener noreferrer">
+              <Link to="/linkedin-message" className="py-1 inline-block hover:text-slate-900 transition-colors">LinkedIn Tool</Link>
+              <Link to="/subject-line" className="py-1 inline-block hover:text-slate-900 transition-colors">Subject Lines</Link>
+              <a href="mailto:support@ailetter.pro" className="py-1 inline-block hover:text-slate-900 transition-colors">support@ailetter.pro</a>
+              <a href="https://www.producthunt.com/products/ailetter-2/reviews/new?utm_source=badge-product_review&utm_medium=badge&utm_source=badge-ailetter&#0045;2" target="_blank" rel="noopener noreferrer" className="py-1 inline-block">
                 <img src="https://api.producthunt.com/widgets/embed-image/v1/product_review.svg?product_id=1173518&theme=light" alt="AI-Letter on Product Hunt" style={{ width: '120px', height: '26px' }} width="120" height="26" />
               </a>
             </div>
           </div>
-          <div className="border-t border-slate-200 pt-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+          <div className="border-t border-slate-200 pt-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-600">
             <span>© 2026 AI-Letter. All rights reserved.</span>
-            <div className="flex flex-wrap justify-end gap-x-5 gap-y-2">
-              <Link to="/terms" className="hover:text-slate-900 transition-colors">{t('terms')}</Link>
-              <Link to="/privacy" className="hover:text-slate-900 transition-colors">{t('privacy')}</Link>
+            <div className="flex flex-wrap justify-end gap-x-5 gap-y-2.5">
+              <Link to="/terms" className="py-1 inline-block hover:text-slate-900 transition-colors">{t('terms')}</Link>
+              <Link to="/privacy" className="py-1 inline-block hover:text-slate-900 transition-colors">{t('privacy')}</Link>
               <a
                 href={CHROME_EXT_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-indigo-700 hover:text-indigo-900 transition-colors font-semibold"
+                className="py-1 inline-block text-indigo-700 hover:text-indigo-900 transition-colors font-semibold"
               >
                 {nc.chromeExt} ↗
               </a>
-              <Link to={atsPath} className="text-amber-700 hover:text-amber-900 transition-colors font-semibold">{uiLang === 'uk' ? 'ATS Чекер' : 'ATS Resume Checker'}</Link>
-              <Link to={`${langPrefix}/linkedin-profile-optimizer`} className="text-indigo-700 hover:text-indigo-900 transition-colors font-semibold">{uiLang === 'uk' ? 'LinkedIn Профіль' : 'LinkedIn Optimizer'}</Link>
-              <Link to={`${langPrefix}/linkedin-message`} className="text-indigo-600 hover:text-indigo-800 transition-colors">{t('linkedinGen')}</Link>
-              <Link to={`${langPrefix}/subject-line`} className="text-indigo-600 hover:text-indigo-800 transition-colors">Subject Line</Link>
-              <Link to={`${langPrefix}/cover-letter-ai-developer`} className="text-indigo-600 hover:text-indigo-800 transition-colors">{uiLang === 'uk' ? 'Супровідний лист (AI)' : 'AI Developer Cover Letter'}</Link>
-              <Link to={`${langPrefix}/linkedin-cold-message-templates`} className="text-indigo-600 hover:text-indigo-800 transition-colors">{uiLang === 'uk' ? 'Шаблони LinkedIn' : 'LinkedIn Cold Messages'}</Link>
-              <Link to={`${langPrefix}/freelancer-self-introduction`} className="text-indigo-600 hover:text-indigo-800 transition-colors">{uiLang === 'uk' ? 'Фріланс Proposal' : 'Freelancer Pitch'}</Link>
-              <Link to="/uk" className="hover:text-slate-900 transition-colors text-slate-600 font-semibold">UA</Link>
-              <Link to="/de" className="hover:text-slate-900 transition-colors text-slate-600 font-semibold">DE</Link>
-              <Link to="/it" className="hover:text-slate-900 transition-colors text-slate-600 font-semibold">IT</Link>
+              <Link to={atsPath} className="py-1 inline-block text-amber-800 hover:text-amber-950 transition-colors font-semibold">{uiLang === 'uk' ? 'ATS Чекер' : 'ATS Resume Checker'}</Link>
+              <Link to={`${langPrefix}/linkedin-profile-optimizer`} className="py-1 inline-block text-indigo-700 hover:text-indigo-900 transition-colors font-semibold">{uiLang === 'uk' ? 'LinkedIn Профіль' : 'LinkedIn Optimizer'}</Link>
+              <Link to={`${langPrefix}/linkedin-message`} className="py-1 inline-block text-indigo-700 hover:text-indigo-900 transition-colors">{t('linkedinGen')}</Link>
+              <Link to={`${langPrefix}/subject-line`} className="py-1 inline-block text-indigo-700 hover:text-indigo-900 transition-colors">Subject Line</Link>
+              <Link to={`${langPrefix}/cover-letter-ai-developer`} className="py-1 inline-block text-indigo-700 hover:text-indigo-900 transition-colors">{uiLang === 'uk' ? 'Супровідний лист (AI)' : 'AI Developer Cover Letter'}</Link>
+              <Link to={`${langPrefix}/linkedin-cold-message-templates`} className="py-1 inline-block text-indigo-700 hover:text-indigo-900 transition-colors">{uiLang === 'uk' ? 'Шаблони LinkedIn' : 'LinkedIn Cold Messages'}</Link>
+              <Link to={`${langPrefix}/freelancer-self-introduction`} className="py-1 inline-block text-indigo-700 hover:text-indigo-900 transition-colors">{uiLang === 'uk' ? 'Фріланс Proposal' : 'Freelancer Pitch'}</Link>
+              <Link to="/uk" className="py-1 inline-block hover:text-slate-900 transition-colors text-slate-700 font-semibold">UA</Link>
+              <Link to="/de" className="py-1 inline-block hover:text-slate-900 transition-colors text-slate-700 font-semibold">DE</Link>
+              <Link to="/it" className="py-1 inline-block hover:text-slate-900 transition-colors text-slate-700 font-semibold">IT</Link>
             </div>
           </div>
           <div className="border-t border-slate-200/80 mt-4 pt-4">
-            <p className="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2.5">
+            <p className="text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-2.5">
               {{
                 en: 'Cover Letter Guides by Role',
                 uk: 'Гайди супровідних листів за професіями',
@@ -1321,12 +1323,12 @@ const Landing = () => {
                 it: 'Guide Lettere di Presentazione per Ruolo',
               }[uiLang] || 'Cover Letter Guides by Role'}
             </p>
-            <div className="flex flex-wrap gap-x-4 gap-y-1.5 text-xs">
+            <div className="flex flex-wrap gap-x-4 gap-y-2 text-xs">
               {SEO_ROLE_PAGES.map((p) => (
                 <Link
                   key={p.slug}
                   to={`${langPrefix}${p.path}`}
-                  className="text-slate-600 hover:text-indigo-700 transition-colors"
+                  className="inline-block py-1.5 text-slate-700 hover:text-indigo-700 transition-colors"
                 >
                   {(p.locales[uiLang] || p.locales.en).roleName}
                 </Link>

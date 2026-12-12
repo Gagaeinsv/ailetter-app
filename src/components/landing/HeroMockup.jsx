@@ -92,7 +92,7 @@ const HeroMockup = () => {
         <span style={{ width: 9, height: 9, borderRadius: '50%', background: '#ff5f57', display: 'inline-block' }} />
         <span style={{ width: 9, height: 9, borderRadius: '50%', background: '#febc2e', display: 'inline-block' }} />
         <span style={{ width: 9, height: 9, borderRadius: '50%', background: '#28c840', display: 'inline-block' }} />
-        <span style={{ flex: 1, textAlign: 'center', fontSize: 10, color: '#475569', fontWeight: 600, letterSpacing: '0.04em' }}>AIletter — Dashboard</span>
+        <span style={{ flex: 1, textAlign: 'center', fontSize: 10, color: '#cbd5e1', fontWeight: 600, letterSpacing: '0.04em' }}>AIletter — Dashboard</span>
       </div>
 
       {/* Desktop layout */}
@@ -115,11 +115,11 @@ const HeroMockup = () => {
             <span style={{ fontSize: 11, fontWeight: 900, color: 'white', letterSpacing: '-0.5px' }}>AILETTER</span>
           </div>
           {['Dashboard', 'Templates', 'History', 'Settings'].map((item, idx) => (
-            <div key={item} style={{ padding: '7px 9px', borderRadius: 7, fontSize: 10, fontWeight: 700, background: idx === 0 ? '#6366f1' : 'transparent', color: idx === 0 ? 'white' : '#475569' }}>{item}</div>
+            <div key={item} style={{ padding: '7px 9px', borderRadius: 7, fontSize: 10, fontWeight: 700, background: idx === 0 ? '#4f46e5' : 'transparent', color: idx === 0 ? 'white' : '#cbd5e1' }}>{item}</div>
           ))}
           <div style={{ marginTop: 'auto', padding: '8px 9px', borderRadius: 8, background: 'rgba(99,102,241,0.1)', border: '1px solid rgba(99,102,241,0.2)' }}>
-            <div style={{ fontSize: 8, fontWeight: 900, color: '#6366f1', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Free Plan</div>
-            <div style={{ fontSize: 9, color: '#475569', marginTop: 1 }}>4/5 left</div>
+            <div style={{ fontSize: 8, fontWeight: 900, color: '#a5b4fc', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Free Plan</div>
+            <div style={{ fontSize: 9, color: '#cbd5e1', marginTop: 1 }}>4/5 left</div>
           </div>
         </div>
 
@@ -133,7 +133,7 @@ const HeroMockup = () => {
         }}>
           <div style={{ fontSize: 12, fontWeight: 900, color: 'white' }}>1. Your Data</div>
           <div style={{ background: '#1e293b', border: '1px solid #334155', borderRadius: 9, padding: 10, flexShrink: 0 }}>
-            <div style={{ fontSize: 7, fontWeight: 900, color: '#64748b', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: 6 }}>CV (PDF)</div>
+            <div style={{ fontSize: 7, fontWeight: 900, color: '#cbd5e1', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: 6 }}>CV (PDF)</div>
             <div style={{
               border: `2px dashed ${isUploading ? '#6366f1' : isActive ? '#22c55e' : '#334155'}`,
               borderRadius: 7, padding: '9px 6px', textAlign: 'center',
@@ -141,19 +141,19 @@ const HeroMockup = () => {
               background: isUploading ? 'rgba(99,102,241,0.05)' : 'transparent',
             }}>
               {phase === 'idle'
-                ? <div style={{ fontSize: 9, color: '#475569' }}>Upload PDF</div>
+                ? <div style={{ fontSize: 9, color: '#cbd5e1' }}>Upload PDF</div>
                 : isUploading
-                  ? <div style={{ fontSize: 9, color: '#6366f1', fontWeight: 700 }}>Uploading{dots}</div>
-                  : <div style={{ fontSize: 9, color: '#22c55e', fontWeight: 700 }}>✓ Alex_Johnson_CV.pdf</div>
+                  ? <div style={{ fontSize: 9, color: '#a5b4fc', fontWeight: 700 }}>Uploading{dots}</div>
+                  : <div style={{ fontSize: 9, color: '#4ade80', fontWeight: 700 }}>✓ Alex_Johnson_CV.pdf</div>
               }
             </div>
           </div>
           <div style={{ background: '#1e293b', border: '1px solid #334155', borderRadius: 9, padding: 10, flex: 1, overflow: 'hidden' }}>
-            <div style={{ fontSize: 7, fontWeight: 900, color: '#64748b', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: 5 }}>Job Description</div>
-            <div style={{ fontSize: 9, color: '#475569', lineHeight: 1.6 }}>Senior Product Designer at Spotify. We are looking for a passionate designer...</div>
+            <div style={{ fontSize: 7, fontWeight: 900, color: '#cbd5e1', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: 5 }}>Job Description</div>
+            <div style={{ fontSize: 9, color: '#cbd5e1', lineHeight: 1.6 }}>Senior Product Designer at Spotify. We are looking for a passionate designer...</div>
           </div>
           <button style={{
-            background: isTyping ? '#4338ca' : isDone ? '#059669' : '#6366f1',
+            background: isTyping ? '#4338ca' : isDone ? '#047857' : '#4f46e5',
             border: 'none', borderRadius: 9, padding: '9px 0',
             color: 'white', fontWeight: 900, fontSize: 9,
             textTransform: 'uppercase', letterSpacing: '0.08em',
@@ -177,7 +177,7 @@ const HeroMockup = () => {
             display: 'flex', alignItems: 'center', gap: 6,
             flexShrink: 0,
           }}>
-            <span style={{ fontSize: 8, fontWeight: 900, color: '#475569', textTransform: 'uppercase', letterSpacing: '0.1em' }}>Preview</span>
+            <span style={{ fontSize: 8, fontWeight: 900, color: '#cbd5e1', textTransform: 'uppercase', letterSpacing: '0.1em' }}>Preview</span>
             <span style={{
               width: 5, height: 5, borderRadius: '50%',
               background: isTyping ? '#f59e0b' : isDone ? '#22c55e' : '#334155',
@@ -189,12 +189,12 @@ const HeroMockup = () => {
                 <div style={{ width: 55, height: 3, background: '#1e293b', borderRadius: 2, overflow: 'hidden' }}>
                   <div style={{ height: '100%', background: 'linear-gradient(90deg,#6366f1,#a855f7)', width: `${progress}%`, transition: 'width 0.1s', borderRadius: 2 }} />
                 </div>
-                <span style={{ fontSize: 8, color: '#6366f1', fontWeight: 700 }}>{progress}%</span>
+                <span style={{ fontSize: 8, color: '#a5b4fc', fontWeight: 700 }}>{progress}%</span>
               </div>
             )}
             <div style={{ display: 'flex', gap: 3, marginLeft: isActive ? 0 : 'auto' }}>
               {['PDF', 'Copy'].map(b => (
-                <div key={b} style={{ padding: '3px 7px', borderRadius: 5, background: '#1e293b', fontSize: 8, color: '#475569', fontWeight: 700 }}>{b}</div>
+                <div key={b} style={{ padding: '3px 7px', borderRadius: 5, background: '#1e293b', fontSize: 8, color: '#cbd5e1', fontWeight: 700 }}>{b}</div>
               ))}
             </div>
           </div>
@@ -219,7 +219,7 @@ const HeroMockup = () => {
             <span style={{ background: 'linear-gradient(135deg,#6366f1,#a855f7)', width: 24, height: 24, borderRadius: 6, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 9, fontWeight: 900, color: 'white', flexShrink: 0 }}>AI</span>
             <div>
               <div style={{ fontSize: 11, fontWeight: 900, color: 'white', letterSpacing: '-0.3px' }}>Cover Letter</div>
-              <div style={{ fontSize: 9, color: '#64748b' }}>Senior Designer @ Spotify</div>
+              <div style={{ fontSize: 9, color: '#cbd5e1' }}>Senior Designer @ Spotify</div>
             </div>
           </div>
           <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
@@ -232,7 +232,7 @@ const HeroMockup = () => {
               padding: '4px 10px', borderRadius: 20, fontSize: 9, fontWeight: 900,
               textTransform: 'uppercase', letterSpacing: '0.06em',
               background: isTyping ? 'rgba(245,158,11,0.15)' : isDone ? 'rgba(34,197,94,0.15)' : isUploading ? 'rgba(99,102,241,0.15)' : 'rgba(255,255,255,0.05)',
-              color: isTyping ? '#f59e0b' : isDone ? '#22c55e' : isUploading ? '#818cf8' : '#475569',
+              color: isTyping ? '#f59e0b' : isDone ? '#4ade80' : isUploading ? '#a5b4fc' : '#cbd5e1',
               border: `1px solid ${isTyping ? 'rgba(245,158,11,0.3)' : isDone ? 'rgba(34,197,94,0.3)' : isUploading ? 'rgba(99,102,241,0.3)' : 'rgba(255,255,255,0.06)'}`,
             }}>
               {isTyping ? 'Generating…' : isDone ? '✓ Done' : isUploading ? `Uploading${dots}` : 'Ready'}
@@ -240,13 +240,13 @@ const HeroMockup = () => {
           </div>
         </div>
         <div style={{ background: 'white', borderRadius: 10, overflow: 'hidden', boxShadow: '0 8px 30px rgba(0,0,0,0.4)' }}>
-          <div style={{ background: '#6366f1', padding: '10px 14px', display: 'flex', alignItems: 'center', gap: 8 }}>
+          <div style={{ background: '#4f46e5', padding: '10px 14px', display: 'flex', alignItems: 'center', gap: 8 }}>
             <div style={{ width: 26, height: 26, borderRadius: 6, background: 'rgba(255,255,255,0.2)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 900, fontSize: 12, color: 'white' }}>A</div>
             <div>
               <div style={{ fontSize: 11, fontWeight: 900, color: 'white' }}>Alex Johnson</div>
-              <div style={{ fontSize: 9, color: 'rgba(255,255,255,0.65)' }}>Product Designer</div>
+              <div style={{ fontSize: 9, color: '#e0e7ff' }}>Product Designer</div>
             </div>
-            <div style={{ marginLeft: 'auto', fontSize: 9, color: 'rgba(255,255,255,0.45)' }}>Feb 2025</div>
+            <div style={{ marginLeft: 'auto', fontSize: 9, color: '#e0e7ff' }}>Feb 2025</div>
           </div>
           <div style={{ height: 220, overflow: 'hidden', padding: '12px 14px', position: 'relative' }}>
             {isUploading ? (
@@ -256,7 +256,7 @@ const HeroMockup = () => {
                 ))}
               </div>
             ) : phase === 'idle' ? (
-              <div style={{ color: '#cbd5e1', fontStyle: 'italic', fontSize: 11, fontFamily: 'Georgia,serif' }}>Your cover letter will appear here...</div>
+              <div style={{ color: '#475569', fontStyle: 'italic', fontSize: 11, fontFamily: 'Georgia,serif' }}>Your cover letter will appear here...</div>
             ) : (
               <div style={{ fontFamily: 'Georgia,serif', fontSize: 10.5, lineHeight: 1.85, color: '#1e293b', whiteSpace: 'pre-wrap', wordBreak: 'break-word' }}>
                 {displayedText}
@@ -290,13 +290,13 @@ const LetterDoc = ({ phase, displayedText, isTyping, isUploading }) => (
     display: 'flex',
     flexDirection: 'column',
   }}>
-    <div style={{ background: '#6366f1', padding: '12px 16px', display: 'flex', alignItems: 'center', gap: 8, flexShrink: 0 }}>
+    <div style={{ background: '#4f46e5', padding: '12px 16px', display: 'flex', alignItems: 'center', gap: 8, flexShrink: 0 }}>
       <div style={{ width: 28, height: 28, borderRadius: 7, background: 'rgba(255,255,255,0.2)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 900, fontSize: 12, color: 'white' }}>A</div>
       <div>
         <div style={{ fontSize: 11, fontWeight: 900, color: 'white' }}>Alex Johnson</div>
-        <div style={{ fontSize: 9, color: 'rgba(255,255,255,0.7)' }}>Product Designer</div>
+        <div style={{ fontSize: 9, color: '#e0e7ff' }}>Product Designer</div>
       </div>
-      <div style={{ marginLeft: 'auto', fontSize: 9, color: 'rgba(255,255,255,0.5)' }}>Feb 2025</div>
+      <div style={{ marginLeft: 'auto', fontSize: 9, color: '#e0e7ff' }}>Feb 2025</div>
     </div>
     <div style={{
       flex: 1,
@@ -317,7 +317,7 @@ const LetterDoc = ({ phase, displayedText, isTyping, isUploading }) => (
           ))}
         </div>
       ) : (phase === 'idle' || phase === 'pause') ? (
-        <span style={{ color: '#94a3b8', fontStyle: 'italic' }}>Your cover letter will appear here...</span>
+        <span style={{ color: '#475569', fontStyle: 'italic' }}>Your cover letter will appear here...</span>
       ) : (
         <>
           {displayedText}
